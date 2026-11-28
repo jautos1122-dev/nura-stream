@@ -44,7 +44,7 @@
 
     .search-bar-wrap { display: none; padding: 8px 18px 10px; background: #0c1222; border-top: 1px solid #1e293b; }
     .search-bar-wrap.active { display: block; }
-    .search-input { width: 100%; padding: 9px 12px; background: #060913; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; }
+    .search-input { width: 100%; padding: 9px 12px; background: #060913; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; user-select: text; }
 
     #mainScroll {
       flex: 1;
@@ -211,16 +211,23 @@
       </div>
       <input type="text" id="mPoster" placeholder="Or Poster Image URL (Optional)">
 
-      <!-- TORRENT FILE PICKER -> AUTO MAGNET CONVERTER -->
       <div class="file-box" style="border-color: #00d2ff;">
-        <label for="mTorrentFile">📄 Choose .torrent File (Auto Magnet Link)</label>
+        <label for="mTorrentFile">📄 Choose .torrent File (Fast Magnet + Trackers)</label>
         <input type="file" id="mTorrentFile" accept=".torrent,application/x-bittorrent" style="display: none;" onchange="handleTorrentFile(event)">
         <div id="torrentStatus" style="font-size: 11px; color: #4ade80; margin-top: 5px; display: none; font-weight: 700;"></div>
       </div>
 
-      <input type="text" id="mLink" placeholder="Or Paste Magnet / Stream Link (magnet:?...)" required>
+      <input type="text" id="mLink" placeholder="Magnet / Direct MP4 Link" required>
       <button class="save-btn" id="saveTitleBtn" onclick="saveMovie()">Save & Open in List</button>
       <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- BUILT-IN PLAYER FOR DIRECT MP4/M3U8 LINKS -->
+  <div class="modal" id="playerModal">
+    <div class="modal-box" style="max-width: 820px; padding: 12px;">
+      <video id="webPlayer" controls autoplay playsinline style="width: 100%; max-height: 75vh; background: #000; border-radius: 8px;"></video>
+      <button class="cancel-btn" style="margin-top: 10px; color: #fff; border-color: #e50914;" onclick="closePlayer()">✖ Close Player</button>
     </div>
   </div>
 
@@ -310,6 +317,10 @@
 
     function setupDpadEngine() {
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.getElementById('playerModal').classList.contains('active')) {
+          closePlayer();
+          return;
+        }
         if (document.querySelector('.modal.active')) return;
         const key = e.keyCode;
         if (![37, 38, 39, 40].includes(key)) return;
@@ -417,7 +428,7 @@
       reader.readAsDataURL(file);
     }
 
-    // PARSE LOCAL .TORRENT FILE (BENCODE INFO-HASH -> MAGNET URI)
+    // EXTRACT INFOHASH + ALL TRACKERS (ANNOUNCE & ANNOUNCE-LIST) FOR FAST STREMIO PLAYBACK
     async function handleTorrentFile(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -431,63 +442,70 @@
         let infoStart = -1;
         let infoEnd = -1;
         let torrentName = '';
+        const trackers = new Set();
 
-        function parseValue(pos, depth, inInfo) {
+        function readBencodeString(pos) {
+          let colon = pos;
+          while (colon < bytes.length && bytes[colon] !== 0x3A) colon++;
+          const len = parseInt(decoder.decode(bytes.slice(pos, colon)), 10);
+          const start = colon + 1;
+          return { str: decoder.decode(bytes.slice(start, start + len)), end: start + len };
+        }
+
+        function parseValue(pos, depth, inInfo, inAnnounceList) {
           const b = bytes[pos];
-          // Integer: i<num>e
           if (b === 0x69) {
             let end = pos + 1;
             while (end < bytes.length && bytes[end] !== 0x65) end++;
             return end + 1;
           }
-          // List: l...e
           if (b === 0x6C) {
             let p = pos + 1;
             while (p < bytes.length && bytes[p] !== 0x65) {
-              p = parseValue(p, depth + 1, false);
+              p = parseValue(p, depth + 1, false, inAnnounceList);
             }
             return p + 1;
           }
-          // Dict: d...e
           if (b === 0x64) {
             let p = pos + 1;
             while (p < bytes.length && bytes[p] !== 0x65) {
-              // Key (byte string)
-              let colon = p;
-              while (colon < bytes.length && bytes[colon] !== 0x3A) colon++;
-              const kLen = parseInt(decoder.decode(bytes.slice(p, colon)), 10);
-              const kStart = colon + 1;
-              const keyStr = decoder.decode(bytes.slice(kStart, kStart + kLen));
-              p = kStart + kLen;
+              const k = readBencodeString(p);
+              const keyStr = k.str;
+              p = k.end;
 
               const valStart = p;
               const isInfoDict = (depth === 0 && keyStr === 'info');
-              const valEnd = parseValue(p, depth + 1, inInfo || isInfoDict);
+              const isAnnounce = (depth === 0 && keyStr === 'announce');
+              const isAnnList = (depth === 0 && keyStr === 'announce-list');
+
+              const valEnd = parseValue(p, depth + 1, inInfo || isInfoDict, inAnnounceList || isAnnList);
 
               if (isInfoDict) {
                 infoStart = valStart;
                 infoEnd = valEnd;
               }
+              if (isAnnounce && bytes[valStart] >= 0x30 && bytes[valStart] <= 0x39) {
+                const tr = readBencodeString(valStart).str.trim();
+                if (tr) trackers.add(tr);
+              }
               if (inInfo && (keyStr === 'name.utf-8' || (keyStr === 'name' && !torrentName))) {
                 if (bytes[valStart] >= 0x30 && bytes[valStart] <= 0x39) {
-                  let vc = valStart;
-                  while (vc < bytes.length && bytes[vc] !== 0x3A) vc++;
-                  const vLen = parseInt(decoder.decode(bytes.slice(valStart, vc)), 10);
-                  torrentName = decoder.decode(bytes.slice(vc + 1, vc + 1 + vLen));
+                  torrentName = readBencodeString(valStart).str;
                 }
               }
               p = valEnd;
             }
             return p + 1;
           }
-          // Byte String: <len>:<bytes>
-          let colon = pos;
-          while (colon < bytes.length && bytes[colon] !== 0x3A) colon++;
-          const len = parseInt(decoder.decode(bytes.slice(pos, colon)), 10);
-          return colon + 1 + len;
+          const s = readBencodeString(pos);
+          if (inAnnounceList) {
+            const tr = s.str.trim();
+            if (/^(udp|https?|wss?):\/\//i.test(tr)) trackers.add(tr);
+          }
+          return s.end;
         }
 
-        parseValue(0, 0, false);
+        parseValue(0, 0, false, false);
 
         if (infoStart === -1 || infoEnd <= infoStart) {
           throw new Error("Invalid torrent file");
@@ -499,17 +517,20 @@
           .join('');
 
         const displayName = torrentName || file.name.replace(/\.torrent$/i, '');
-        const magnetUri = `magnet:?xt=urn:btih:${hashHex}&dn=${encodeURIComponent(displayName)}`;
+        let magnetUri = `magnet:?xt=urn:btih:${hashHex}&dn=${encodeURIComponent(displayName)}`;
+        trackers.forEach(tr => {
+          magnetUri += `&tr=${encodeURIComponent(tr)}`;
+        });
 
         document.getElementById('mLink').value = magnetUri;
         if (!document.getElementById('mName').value.trim()) {
           document.getElementById('mName').value = displayName;
         }
 
-        statusEl.innerText = `✅ Magnet Ready: ${file.name}`;
+        statusEl.innerText = `✅ Magnet Ready (${trackers.size} Trackers Added!)`;
         statusEl.style.color = '#4ade80';
         statusEl.style.display = 'block';
-        showToast("✅ .torrent converted to Magnet!");
+        showToast(`✅ Magnet + ${trackers.size} Trackers Ready!`);
       } catch (err) {
         statusEl.innerText = "❌ Could not read .torrent file!";
         statusEl.style.color = '#f87171';
@@ -547,7 +568,7 @@
       let poster = uploadedPosterBase64 || document.getElementById('mPoster').value.trim();
       const link = document.getElementById('mLink').value.trim();
 
-      if (!name || !link) { alert("Please enter Name and Magnet Link (or pick a .torrent file)!"); return; }
+      if (!name || !link) { alert("Please enter Name and Magnet/Stream Link!"); return; }
       const btn = document.getElementById('saveTitleBtn');
       btn.innerText = "Saving...";
       btn.disabled = true;
@@ -585,8 +606,27 @@
       }
     }
 
-    function playMovie(magnetLink) {
-      if (magnetLink) window.location.href = magnetLink.trim();
+    function playMovie(link) {
+      if (!link) return;
+      const clean = link.trim();
+      if (/^https?:\/\//i.test(clean) && !/\.torrent(\?|$)/i.test(clean)) {
+        const pModal = document.getElementById('playerModal');
+        const vid = document.getElementById('webPlayer');
+        vid.src = clean;
+        pModal.classList.add('active');
+        vid.play().catch(() => {});
+      } else {
+        window.location.href = clean;
+      }
+    }
+
+    function closePlayer() {
+      const pModal = document.getElementById('playerModal');
+      const vid = document.getElementById('webPlayer');
+      vid.pause();
+      vid.removeAttribute('src');
+      vid.load();
+      pModal.classList.remove('active');
     }
 
     function showToast(msg) {
