@@ -13,33 +13,36 @@
     .splash-logo { font-size: 68px; font-weight: 900; letter-spacing: 6px; color: #e50914; text-shadow: 0 0 28px rgba(229,9,20,0.7); }
     .splash-sub { font-size: 12px; letter-spacing: 4px; color: #00d2ff; margin-top: 8px; text-transform: uppercase; font-weight: 800; }
 
-    /* TOP NAVBAR */
-    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(8,12,24,0.96); border-bottom: 1px solid #162038; position: sticky; top: 0; z-index: 1000; gap: 10px; }
-    .brand-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; cursor: pointer; }
+    /* SOLID STICKY HEADER (NO OVERLAP) */
+    .header-sticky { position: sticky; top: 0; z-index: 1000; background: #080c18; border-bottom: 1px solid #18233c; }
+
+    .navbar-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .play-icon-logo { width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 18px solid #e50914; }
-    .logo-text { line-height: 1; font-weight: 900; font-size: 15px; }
+    .logo-text { line-height: 1; font-weight: 900; font-size: 16px; }
     .logo-text .red { color: #e50914; display: block; }
     .logo-text .blue { color: #00a8ff; display: block; font-size: 13px; }
 
-    .nav-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex-grow: 1; }
-    .nav-links::-webkit-scrollbar { display: none; }
-    .nav-pill { background: transparent; color: #cbd5e1; border: 2px solid transparent; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .nav-pill.active { background: #e50914; color: #fff; }
-    .nav-pill:focus, .nav-pill:hover { border-color: #fff; color: #fff; }
-
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .icon-btn { background: #131a2e; color: #fff; border: 2px solid transparent; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 14px; }
-    .add-btn { background: #00d2ff; color: #060913; border: 2px solid transparent; padding: 6px 12px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn { background: #131a2e; color: #fff; border: 2px solid transparent; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .add-btn { background: #00d2ff; color: #060913; border: 2px solid transparent; padding: 7px 14px; border-radius: 20px; font-weight: 900; font-size: 13px; cursor: pointer; white-space: nowrap; }
     .icon-btn:focus, .add-btn:focus { border-color: #fff; }
 
+    /* CATEGORY TABS ROW */
+    .nav-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 16px 10px; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-pill { background: #11182b; color: #cbd5e1; border: 2px solid #1e293b; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .nav-pill.active { background: #e50914; color: #fff; border-color: #e50914; }
+    .nav-pill:focus, .nav-pill:hover { border-color: #fff; color: #fff; }
+
     /* SEARCH BAR */
-    .search-bar-wrap { display: none; padding: 10px 16px; background: #0c1222; border-bottom: 1px solid #1e293b; }
+    .search-bar-wrap { display: none; padding: 10px 16px; background: #0c1222; border-top: 1px solid #1e293b; }
     .search-bar-wrap.active { display: block; }
     .search-input { width: 100%; padding: 10px 12px; background: #060913; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; }
 
     /* HERO BANNER */
-    .hero-section { position: relative; width: 100%; height: 260px; background: linear-gradient(120deg, #1b0a1a, #09152e 60%, #060913); overflow: hidden; display: flex; align-items: center; padding: 20px; }
-    @media (min-width: 768px) { .hero-section { height: 350px; padding: 40px; } }
+    .hero-section { position: relative; width: 100%; height: 240px; background: linear-gradient(120deg, #1b0a1a, #09152e 60%, #060913); overflow: hidden; display: flex; align-items: center; padding: 20px; }
+    @media (min-width: 768px) { .hero-section { height: 340px; padding: 40px; } }
     .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; z-index: 1; }
     .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,9,19,0.95), rgba(6,9,19,0.5) 60%, rgba(6,9,19,0.2)); z-index: 2; }
     .hero-content { position: relative; z-index: 3; max-width: 500px; }
@@ -62,11 +65,11 @@
     @media (min-width: 650px) { .category-row { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 1000px) { .category-row { grid-template-columns: repeat(6, 1fr); } }
     .cat-card { position: relative; height: 84px; border-radius: 12px; border: 2px solid #1e293b; background: linear-gradient(135deg, #131b31, #0a0f1e); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; }
-    .cat-card.active { border-color: #e50914; box-shadow: 0 0 15px rgba(229,9,20,0.35); }
+    .cat-card.active { border-color: #e50914; box-shadow: 0 0 15px rgba(229,9,20,0.4); background: linear-gradient(135deg, #24101c, #0a0f1e); }
     .cat-card:focus, .cat-card:hover { border-color: #fff !important; }
     .cat-icon { position: absolute; top: 8px; right: 10px; font-size: 22px; }
     .cat-name { font-size: 12px; font-weight: 800; }
-    .cat-sub { font-size: 10px; color: #94a3b8; }
+    .cat-sub { font-size: 10px; color: #00d2ff; font-weight: 700; margin-top: 2px; }
 
     /* MOVIE GRID */
     .movie-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 4px 16px 24px; }
@@ -83,19 +86,12 @@
     .movie-info { padding: 8px; text-align: center; }
     .movie-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* POPULAR COLLECTIONS */
-    .collections-row { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 0 16px; }
-    @media (min-width: 700px) { .collections-row { grid-template-columns: repeat(3, 1fr); } }
-    .collection-card { background: linear-gradient(135deg, #1b1128, #0e172a); border: 2px solid #23304c; border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    .collection-card:focus, .collection-card:hover { border-color: #fff; }
-    .col-title { font-size: 14px; font-weight: 800; }
-    .col-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
-
     /* MODALS */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 100000; align-items: center; justify-content: center; padding: 16px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100000; align-items: center; justify-content: center; padding: 16px; }
     .modal.active { display: flex; }
     .modal-box { background: #111726; width: 100%; max-width: 400px; padding: 20px; border-radius: 12px; border: 1px solid #263452; }
     .modal-box h3 { margin-bottom: 12px; color: #00d2ff; font-size: 16px; }
+    .field-label { display: block; font-size: 12px; color: #facc15; font-weight: 800; margin-bottom: 5px; }
     .modal-box input, .modal-box select { width: 100%; padding: 11px; margin-bottom: 10px; background: #070b14; border: 1px solid #263452; color: #fff; border-radius: 6px; font-size: 13px; }
     .file-box { background: #070b14; border: 1px dashed #263452; padding: 10px; border-radius: 6px; margin-bottom: 10px; text-align: center; }
     .file-box label { font-size: 12px; color: #00d2ff; cursor: pointer; }
@@ -111,57 +107,74 @@
     <div class="splash-sub">OTT Streaming</div>
   </div>
 
-  <div class="navbar">
-    <div class="brand-wrap" onclick="selectCategory('all')">
-      <div class="play-icon-logo"></div>
-      <div class="logo-text"><span class="red">NURA</span><span class="blue">OTT</span></div>
+  <!-- CLEAN 2-ROW STICKY HEADER -->
+  <div class="header-sticky">
+    <div class="navbar-top">
+      <div class="brand-wrap" onclick="selectCategory('tamil', true)">
+        <div class="play-icon-logo"></div>
+        <div class="logo-text"><span class="red">NURA</span><span class="blue">OTT</span></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
+        <button class="add-btn" onclick="openPasswordModal()">➕ Add</button>
+      </div>
     </div>
+
     <div class="nav-links">
-      <button class="nav-pill active" id="nav-all" onclick="selectCategory('all')">🏠 Home</button>
-      <button class="nav-pill" id="nav-tamil" onclick="selectCategory('tamil')">Tamil Movies</button>
-      <button class="nav-pill" id="nav-series" onclick="selectCategory('series')">Web Series</button>
-      <button class="nav-pill" id="nav-tamil_series" onclick="selectCategory('tamil_series')">Tamil Series</button>
-      <button class="nav-pill" id="nav-dubbed" onclick="selectCategory('dubbed')">Tamil Dubbed</button>
-      <button class="nav-pill" id="nav-hollywood" onclick="selectCategory('hollywood')">Hollywood Dubbed</button>
-      <button class="nav-pill" id="nav-malayalam" onclick="selectCategory('malayalam')">Malayalam Dubbed</button>
+      <button class="nav-pill active" id="nav-tamil" onclick="selectCategory('tamil', true)">🎬 Tamil Movies</button>
+      <button class="nav-pill" id="nav-series" onclick="selectCategory('series', true)">📺 Web Series</button>
+      <button class="nav-pill" id="nav-tamil_series" onclick="selectCategory('tamil_series', true)">🔥 Tamil Web Series</button>
+      <button class="nav-pill" id="nav-dubbed" onclick="selectCategory('dubbed', true)">🎙️ Dubbed Movies</button>
+      <button class="nav-pill" id="nav-hollywood" onclick="selectCategory('hollywood', true)">🍿 Hollywood Dubbed</button>
+      <button class="nav-pill" id="nav-malayalam" onclick="selectCategory('malayalam', true)">🌴 Malayalam Dubbed</button>
     </div>
-    <div class="nav-actions">
-      <button class="icon-btn" onclick="toggleSearch()">🔍</button>
-      <button class="add-btn" onclick="openPasswordModal()">➕ Add</button>
+
+    <div class="search-bar-wrap" id="searchBarWrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search in this category..." oninput="renderMovies()">
     </div>
   </div>
 
-  <div class="search-bar-wrap" id="searchBarWrap">
-    <input type="text" class="search-input" id="searchInput" placeholder="Search movies or web series..." oninput="renderMovies()">
-  </div>
-
+  <!-- HERO BANNER -->
   <div class="hero-section">
     <img id="heroBg" class="hero-bg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80" alt="Featured">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-tag" id="heroBadge">FEATURED STREAM</div>
+      <div class="hero-tag" id="heroBadge">TAMIL MOVIES</div>
       <div class="hero-title" id="heroTitle">Welcome to NURA OTT</div>
       <div class="hero-sub" id="heroSub">4K UHD • Instant App Streaming</div>
       <button class="watch-now-btn" onclick="watchHero()">▶ Watch Now</button>
     </div>
   </div>
 
+  <!-- BROWSE BY FOLDER / CATEGORY -->
   <div class="section-header">
-    <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title">Browse by Category</div></div>
-    <div class="see-all" onclick="selectCategory('all')">Show All →</div>
+    <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title">Select Category / Folder</div></div>
   </div>
 
   <div class="category-row">
-    <div class="cat-card" id="cat-tamil" tabindex="0" onclick="selectCategory('tamil')"><div class="cat-icon">🎬</div><div class="cat-name">Tamil Movies</div><div class="cat-sub">Latest & Classic</div></div>
-    <div class="cat-card" id="cat-series" tabindex="0" onclick="selectCategory('series')"><div class="cat-icon">📺</div><div class="cat-name">Web Series</div><div class="cat-sub">All Episodes</div></div>
-    <div class="cat-card" id="cat-tamil_series" tabindex="0" onclick="selectCategory('tamil_series')"><div class="cat-icon">🔥</div><div class="cat-name">Tamil Web Series</div><div class="cat-sub">Originals & Dubbed</div></div>
-    <div class="cat-card" id="cat-dubbed" tabindex="0" onclick="selectCategory('dubbed')"><div class="cat-icon">🎙️</div><div class="cat-name">Tamil Dubbed</div><div class="cat-sub">Other Languages</div></div>
-    <div class="cat-card" id="cat-hollywood" tabindex="0" onclick="selectCategory('hollywood')"><div class="cat-icon">🍿</div><div class="cat-name">Hollywood Dubbed</div><div class="cat-sub">Tamil Audio</div></div>
-    <div class="cat-card" id="cat-malayalam" tabindex="0" onclick="selectCategory('malayalam')"><div class="cat-icon">🌴</div><div class="cat-name">Malayalam Dubbed</div><div class="cat-sub">Tamil Audio</div></div>
+    <div class="cat-card active" id="cat-tamil" tabindex="0" onclick="selectCategory('tamil', true)">
+      <div class="cat-icon">🎬</div><div class="cat-name">Tamil Movies</div><div class="cat-sub" id="count-tamil">0 Titles</div>
+    </div>
+    <div class="cat-card" id="cat-series" tabindex="0" onclick="selectCategory('series', true)">
+      <div class="cat-icon">📺</div><div class="cat-name">Web Series</div><div class="cat-sub" id="count-series">0 Titles</div>
+    </div>
+    <div class="cat-card" id="cat-tamil_series" tabindex="0" onclick="selectCategory('tamil_series', true)">
+      <div class="cat-icon">🔥</div><div class="cat-name">Tamil Web Series</div><div class="cat-sub" id="count-tamil_series">0 Titles</div>
+    </div>
+    <div class="cat-card" id="cat-dubbed" tabindex="0" onclick="selectCategory('dubbed', true)">
+      <div class="cat-icon">🎙️</div><div class="cat-name">Dubbed Movies</div><div class="cat-sub" id="count-dubbed">0 Titles</div>
+    </div>
+    <div class="cat-card" id="cat-hollywood" tabindex="0" onclick="selectCategory('hollywood', true)">
+      <div class="cat-icon">🍿</div><div class="cat-name">Hollywood Dubbed</div><div class="cat-sub" id="count-hollywood">0 Titles</div>
+    </div>
+    <div class="cat-card" id="cat-malayalam" tabindex="0" onclick="selectCategory('malayalam', true)">
+      <div class="cat-icon">🌴</div><div class="cat-name">Malayalam Dubbed</div><div class="cat-sub" id="count-malayalam">0 Titles</div>
+    </div>
   </div>
 
-  <div class="section-header">
-    <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title" id="catTitle">Trending Now (All)</div></div>
+  <!-- SELECTED CATEGORY MOVIES -->
+  <div class="section-header" id="movieSection">
+    <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title" id="catTitle">🎬 Tamil Movies</div></div>
     <div class="see-all" id="movieCount">0 Titles</div>
   </div>
 
@@ -169,17 +182,9 @@
     <div style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 35px;">Loading catalog...</div>
   </div>
 
-  <div class="section-header">
-    <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title">Popular Collections</div></div>
-  </div>
-  <div class="collections-row">
-    <div class="collection-card" tabindex="0" onclick="selectCategory('tamil')"><div><div class="col-title">Tamil Movies</div><div class="col-sub">Tap to view all Tamil titles</div></div><span>🎞️</span></div>
-    <div class="collection-card" tabindex="0" onclick="selectCategory('tamil_series')"><div><div class="col-title">Tamil Web Series</div><div class="col-sub">Binge-worthy Tamil shows</div></div><span>📡</span></div>
-    <div class="collection-card" tabindex="0" onclick="selectCategory('malayalam')"><div><div class="col-title">Malayalam Dubbed</div><div class="col-sub">Thrillers & Drama in Tamil</div></div><span>🎥</span></div>
-  </div>
-
   <div id="toast"></div>
 
+  <!-- PASSWORD MODAL -->
   <div class="modal" id="passModal">
     <div class="modal-box" style="max-width: 310px; text-align: center;">
       <h3>🔒 Admin Security</h3>
@@ -189,18 +194,22 @@
     </div>
   </div>
 
+  <!-- ADD MOVIE MODAL (ASKS WHICH FOLDER TO PUT INTO) -->
   <div class="modal" id="addModal">
     <div class="modal-box">
-      <h3>🎬 Add New Title</h3>
+      <h3>🎬 Add New Movie / Series</h3>
+
+      <label class="field-label">📁 எந்த ஃபோல்டரில் சேர்க்க வேண்டும்? (Select List):</label>
       <select id="mCategory">
-        <option value="tamil">Tamil Movies</option>
-        <option value="series">Web Series</option>
-        <option value="tamil_series">Tamil Web Series</option>
-        <option value="dubbed">Tamil Dubbed</option>
-        <option value="hollywood">Hollywood Dubbed</option>
-        <option value="malayalam">Malayalam Dubbed</option>
+        <option value="tamil">🎬 Tamil Movies</option>
+        <option value="series">📺 Web Series</option>
+        <option value="tamil_series">🔥 Tamil Web Series</option>
+        <option value="dubbed">🎙️ Dubbed Movies (Tamil Dubbed)</option>
+        <option value="hollywood">🍿 Hollywood Dubbed</option>
+        <option value="malayalam">🌴 Malayalam Dubbed</option>
       </select>
-      <input type="text" id="mName" placeholder="Movie / Series Title" required>
+
+      <input type="text" id="mName" placeholder="Movie / Series Name" required>
       <div style="display: flex; gap: 8px;">
         <input type="number" id="mYear" placeholder="Year" value="2026" style="flex: 1;">
         <select id="mQuality" style="flex: 1;">
@@ -215,27 +224,26 @@
         <center><img id="previewImg" class="preview-img"></center>
       </div>
       <input type="text" id="mPoster" placeholder="Or Poster Image URL (Optional)">
-      <input type="text" id="mLink" placeholder="Magnet / Stream Link (magnet:?...)" required>
-      <button class="save-btn" onclick="saveMovie()">Save Title</button>
+      <input type="text" id="mLink" placeholder="Paste Torrent / Magnet Link (magnet:?...)" required>
+      <button class="save-btn" onclick="saveMovie()">Save & Open in List</button>
       <button class="cancel-btn" onclick="closeModal()">Cancel</button>
     </div>
   </div>
 
   <script>
     const FIREBASE_DB_URL = "https://nurastream-8f073-default-rtdb.firebaseio.com";
-    let currentCategory = 'all';
+    let currentCategory = 'tamil';
     let allMoviesData = {};
     let uploadedPosterBase64 = "";
     let heroMovieLink = "";
 
     const CATEGORY_LABELS = {
-      all: 'Trending Now (All)',
-      tamil: 'Tamil Movies',
-      series: 'Web Series',
-      tamil_series: 'Tamil Web Series',
-      dubbed: 'Tamil Dubbed',
-      hollywood: 'Hollywood Dubbed',
-      malayalam: 'Malayalam Dubbed'
+      tamil: '🎬 Tamil Movies',
+      series: '📺 Web Series',
+      tamil_series: '🔥 Tamil Web Series',
+      dubbed: '🎙️ Dubbed Movies',
+      hollywood: '🍿 Hollywood Dubbed',
+      malayalam: '🌴 Malayalam Dubbed'
     };
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -254,17 +262,36 @@
       else { document.getElementById('searchInput').value = ''; renderMovies(); }
     }
 
-    function selectCategory(cat) {
+    function updateCategoryCounts() {
+      const counts = { tamil: 0, series: 0, tamil_series: 0, dubbed: 0, hollywood: 0, malayalam: 0 };
+      Object.values(allMoviesData || {}).forEach(m => {
+        const cat = m.category || 'tamil';
+        if (counts[cat] !== undefined) counts[cat]++;
+      });
+      Object.keys(counts).forEach(k => {
+        const el = document.getElementById('count-' + k);
+        if (el) el.innerText = `${counts[k]} Titles`;
+      });
+    }
+
+    function selectCategory(cat, shouldScroll = false) {
       currentCategory = cat;
       document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
       const nav = document.getElementById('nav-' + cat);
-      if (nav) nav.classList.add('active');
+      if (nav) {
+        nav.classList.add('active');
+        nav.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
       document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
       const card = document.getElementById('cat-' + cat);
       if (card) card.classList.add('active');
-      document.getElementById('catTitle').innerText = CATEGORY_LABELS[cat] || 'Trending Now';
+
+      document.getElementById('catTitle').innerText = CATEGORY_LABELS[cat] || '🎬 Tamil Movies';
       renderMovies();
-      if (cat !== 'all') document.getElementById('catTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      if (shouldScroll) {
+        document.getElementById('movieSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function updateHeroBanner(list) {
@@ -272,14 +299,14 @@
       const latest = list[0];
       document.getElementById('heroTitle').innerText = latest.name;
       document.getElementById('heroSub').innerText = `${latest.quality || '4K UHD'} • ${latest.year || '2026'} • Tap to Stream`;
-      document.getElementById('heroBadge').innerText = CATEGORY_LABELS[latest.category] || 'LATEST RELEASE';
+      document.getElementById('heroBadge').innerText = CATEGORY_LABELS[latest.category] || 'FEATURED';
       if (latest.poster) document.getElementById('heroBg').src = latest.poster;
       heroMovieLink = latest.link;
     }
 
     function watchHero() {
       if (heroMovieLink) playMovie(heroMovieLink);
-      else showToast("No title available yet!");
+      else showToast("Add a movie to this category first!");
     }
 
     function setupDpadGrid() {
@@ -329,7 +356,7 @@
     });
 
     function openModal() {
-      if (currentCategory !== 'all') document.getElementById('mCategory').value = currentCategory;
+      document.getElementById('mCategory').value = currentCategory;
       document.getElementById('addModal').classList.add('active');
     }
     function closeModal() { document.getElementById('addModal').classList.remove('active'); }
@@ -361,6 +388,7 @@
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/movies.json?nocache=` + Date.now());
         allMoviesData = await res.json() || {};
+        updateCategoryCounts();
         const allList = Object.values(allMoviesData).sort((a, b) => (b.date || 0) - (a.date || 0));
         updateHeroBanner(allList);
         renderMovies();
@@ -376,7 +404,8 @@
       const quality = document.getElementById('mQuality').value;
       let poster = uploadedPosterBase64 || document.getElementById('mPoster').value.trim();
       const link = document.getElementById('mLink').value.trim();
-      if (!name || !link) { alert("Please enter Title and Magnet/Stream Link!"); return; }
+
+      if (!name || !link) { alert("Please enter Name and Torrent/Magnet Link!"); return; }
       if (!poster) poster = await fetchAutoPoster(name);
 
       const id = 'm_' + Date.now();
@@ -385,14 +414,18 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, category, name, year, quality, poster, link, date: Date.now() })
       });
+
       document.getElementById('mName').value = '';
       document.getElementById('mPoster').value = '';
       document.getElementById('mLink').value = '';
       document.getElementById('previewImg').style.display = 'none';
       uploadedPosterBase64 = "";
       closeModal();
-      loadMovies();
-      showToast("🎉 Title Added!");
+
+      // Reload & automatically open the exact folder where it was saved!
+      await loadMovies();
+      selectCategory(category, true);
+      showToast("🎉 Saved to " + (CATEGORY_LABELS[category] || category) + "!");
     }
 
     async function deleteMovie(id, name) {
@@ -411,7 +444,7 @@
       const t = document.getElementById('toast');
       t.innerText = msg;
       t.style.opacity = '1';
-      setTimeout(() => { t.style.opacity = '0'; }, 2000);
+      setTimeout(() => { t.style.opacity = '0'; }, 2200);
     }
 
     function renderMovies() {
@@ -422,12 +455,14 @@
 
       const list = Object.values(allMoviesData || {}).filter(m => {
         const cat = m.category || 'tamil';
-        return (currentCategory === 'all' || cat === currentCategory) && (!query || (m.name && m.name.toLowerCase().includes(query)));
+        return (cat === currentCategory) && (!query || (m.name && m.name.toLowerCase().includes(query)));
       }).sort((a, b) => (b.date || 0) - (a.date || 0));
 
       countElem.innerText = `${list.length} Titles`;
+      if (list.length > 0) updateHeroBanner(list);
+
       if (list.length === 0) {
-        container.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:35px;">No titles in this category. Click "➕ Add" to add!</div>';
+        container.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:35px;">இந்தப் பிரிவில் இன்னும் படங்கள் இல்லை. மேலே உள்ள "➕ Add" மூலம் சேர்க்கவும்!</div>';
         return;
       }
 
