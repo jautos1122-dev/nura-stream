@@ -6,15 +6,30 @@
   <title>NURA OTT</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; outline: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-    html, body { background: #060913; color: #fff; min-height: 100vh; padding-bottom: 50px; overflow-x: hidden; scroll-behavior: auto; }
 
-    /* LIGHTWEIGHT SPLASH */
+    /* APP SHELL: FIXED HEADER + GPU ACCELERATED SCROLL AREA (LIKE NETFLIX/PRIME) */
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #060913;
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* SPLASH */
     #splash-screen { position: fixed; inset: 0; background: #060913; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; }
     .splash-logo { font-size: 64px; font-weight: 900; letter-spacing: 6px; color: #e50914; }
     .splash-sub { font-size: 12px; letter-spacing: 4px; color: #00d2ff; margin-top: 8px; text-transform: uppercase; font-weight: 800; }
 
-    /* GPU COMPOSITED STICKY HEADER (ZERO REPAINT LAG) */
-    .header-sticky { position: sticky; top: 0; z-index: 1000; background: #080c18; border-bottom: 1px solid #18233c; transform: translateZ(0); will-change: transform; }
+    /* FIXED TOP BAR (NEVER REPAINTS ON SCROLL) */
+    .header-fixed {
+      flex-shrink: 0;
+      background: #080c18;
+      border-bottom: 1px solid #18233c;
+      z-index: 100;
+    }
 
     .navbar-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 18px; }
     .brand-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -28,58 +43,92 @@
     .add-btn { background: #00d2ff; color: #060913; border: 2px solid transparent; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
     .icon-btn:focus, .add-btn:focus { border-color: #fff; background: #fff; color: #060913; }
 
-    /* CATEGORY TABS ROW */
-    .nav-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 18px 8px; }
+    /* TOP CATEGORY BOXES ONLY */
+    .nav-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 18px 10px; }
     .nav-links::-webkit-scrollbar { display: none; }
-    .nav-pill { background: #11182b; color: #cbd5e1; border: 2px solid #1e293b; padding: 6px 13px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .nav-pill {
+      background: #101729;
+      color: #cbd5e1;
+      border: 2px solid #1e293b;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-pill span { color: #00d2ff; margin-left: 4px; font-size: 11px; }
     .nav-pill.active { background: #e50914; color: #fff; border-color: #e50914; }
+    .nav-pill.active span { color: #fde047; }
     .nav-pill:focus { border-color: #fff !important; color: #fff; }
 
     /* SEARCH BAR */
-    .search-bar-wrap { display: none; padding: 8px 18px; background: #0c1222; border-top: 1px solid #1e293b; }
+    .search-bar-wrap { display: none; padding: 8px 18px 10px; background: #0c1222; border-top: 1px solid #1e293b; }
     .search-bar-wrap.active { display: block; }
-    .search-input { width: 100%; padding: 10px 12px; background: #060913; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; }
+    .search-input { width: 100%; padding: 9px 12px; background: #060913; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; }
+
+    /* NATIVE COMPOSITOR SCROLL CONTAINER */
+    #mainScroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding-bottom: 50px;
+      will-change: scroll-position;
+    }
 
     /* HERO BANNER (LATEST UPLOADED MOVIE) */
-    .hero-section { position: relative; width: 100%; height: 230px; background: #0b1122; overflow: hidden; display: flex; align-items: center; padding: 20px; contain: layout style paint; }
-    @media (min-width: 768px) { .hero-section { height: 310px; padding: 36px; } }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; z-index: 1; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,9,19,0.96) 0%, rgba(6,9,19,0.55) 60%, rgba(6,9,19,0.2) 100%); z-index: 2; }
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: #0b1122;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 18px 20px;
+      contain: layout style paint;
+    }
+    @media (min-width: 768px) { .hero-section { height: 280px; padding: 32px 36px; } }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; z-index: 1; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, #060913 10%, rgba(6,9,19,0.65) 60%, rgba(6,9,19,0.25) 100%); z-index: 2; }
     .hero-content { position: relative; z-index: 3; max-width: 520px; }
     .hero-tag { display: inline-block; background: #b91c1c; color: #fff; font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; text-transform: uppercase; }
-    .hero-title { font-size: 24px; font-weight: 900; line-height: 1.15; margin-bottom: 6px; }
-    @media (min-width: 768px) { .hero-title { font-size: 36px; } }
+    .hero-title { font-size: 23px; font-weight: 900; line-height: 1.15; margin-bottom: 6px; }
+    @media (min-width: 768px) { .hero-title { font-size: 34px; } }
     .hero-sub { font-size: 13px; color: #facc15; font-weight: 700; margin-bottom: 14px; }
-    .watch-now-btn { background: #fff; color: #060913; border: 3px solid transparent; padding: 9px 20px; border-radius: 25px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .watch-now-btn { background: #fff; color: #060913; border: 3px solid transparent; padding: 8px 20px; border-radius: 25px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .watch-now-btn:focus { border-color: #00d2ff; background: #00d2ff; }
 
     /* SECTION HEADER */
-    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 8px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 10px; }
     .section-title-wrap { display: flex; align-items: center; gap: 8px; }
     .red-bar { width: 4px; height: 18px; background: #e50914; border-radius: 4px; }
     .section-title { font-size: 16px; font-weight: 800; }
     .see-all { font-size: 12px; color: #94a3b8; font-weight: 700; }
 
-    /* CATEGORY CARDS (FLAT SOLID - ZERO SHADOW LAG) */
-    .category-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 18px; }
-    @media (min-width: 650px) { .category-row { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 1000px) { .category-row { grid-template-columns: repeat(6, 1fr); } }
-    .cat-card { position: relative; height: 78px; border-radius: 10px; border: 2px solid #1e293b; background: #101729; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; contain: layout style paint; }
-    .cat-card.active { border-color: #e50914; background: #21101b; }
-    .cat-card:focus { border-color: #fff !important; background: #19243d; }
-    .cat-icon { position: absolute; top: 8px; right: 10px; font-size: 20px; }
-    .cat-name { font-size: 12px; font-weight: 800; }
-    .cat-sub { font-size: 10px; color: #00d2ff; font-weight: 700; margin-top: 2px; }
+    /* MOVIE GRID WITH CONTENT-VISIBILITY (NETFLIX-GRADE TV PERFORMANCE) */
+    .movie-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 2px 18px 24px; }
+    @media (min-width: 650px) { .movie-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+    @media (min-width: 950px) { .movie-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+    @media (min-width: 1250px) { .movie-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
 
-    /* MOVIE GRID (ZERO-LAG GPU OPTIMIZED) */
-    .movie-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 4px 18px 30px; }
-    @media (min-width: 650px) { .movie-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 950px) { .movie-grid { grid-template-columns: repeat(4, 1fr); } }
-    @media (min-width: 1250px) { .movie-grid { grid-template-columns: repeat(5, 1fr); } }
-
-    .movie-card { background: #101626; border-radius: 8px; overflow: hidden; border: 3px solid transparent; cursor: pointer; contain: layout style paint; }
-    .movie-card:focus { border-color: #fff !important; background: #1a2540; }
-    .poster-box { width: 100%; height: 225px; position: relative; background: #141b2d; }
+    .movie-card {
+      background: #101626;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 3px solid transparent;
+      cursor: pointer;
+      content-visibility: auto;
+      contain-intrinsic-size: 265px;
+      contain: layout style paint;
+      transform: translateZ(0);
+    }
+    .movie-card:focus { border-color: #fff !important; background: #1c2847; }
+    .poster-box { width: 100%; height: 220px; position: relative; background: #141b2d; }
     .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .card-badge { position: absolute; top: 6px; left: 6px; background: #000; color: #00d2ff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; border: 1px solid #00d2ff; }
     .card-year { position: absolute; top: 6px; right: 6px; background: #000; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
@@ -107,10 +156,10 @@
     <div class="splash-sub">OTT Streaming</div>
   </div>
 
-  <!-- STICKY HEADER -->
-  <div class="header-sticky" id="topHeader">
+  <!-- FIXED TOP HEADER (ONLY TOP CATEGORY BOXES) -->
+  <div class="header-fixed">
     <div class="navbar-top">
-      <div class="brand-wrap" onclick="selectCategory('tamil', true)">
+      <div class="brand-wrap" onclick="selectCategory('tamil')">
         <div class="play-icon-logo"></div>
         <div class="logo-text"><span class="red">NURA</span><span class="blue">OTT</span></div>
       </div>
@@ -121,12 +170,12 @@
     </div>
 
     <div class="nav-links">
-      <button class="nav-pill active" id="nav-tamil" onclick="selectCategory('tamil', true)">🎬 Tamil Movies</button>
-      <button class="nav-pill" id="nav-series" onclick="selectCategory('series', true)">📺 Web Series</button>
-      <button class="nav-pill" id="nav-tamil_series" onclick="selectCategory('tamil_series', true)">🔥 Tamil Web Series</button>
-      <button class="nav-pill" id="nav-dubbed" onclick="selectCategory('dubbed', true)">🎙️ Dubbed Movies</button>
-      <button class="nav-pill" id="nav-hollywood" onclick="selectCategory('hollywood', true)">🍿 Hollywood Dubbed</button>
-      <button class="nav-pill" id="nav-malayalam" onclick="selectCategory('malayalam', true)">🌴 Malayalam Dubbed</button>
+      <button class="nav-pill active" id="nav-tamil" onclick="selectCategory('tamil')">🎬 Tamil Movies <span id="cnt-tamil"></span></button>
+      <button class="nav-pill" id="nav-series" onclick="selectCategory('series')">📺 Web Series <span id="cnt-series"></span></button>
+      <button class="nav-pill" id="nav-tamil_series" onclick="selectCategory('tamil_series')">🔥 Tamil Web Series <span id="cnt-tamil_series"></span></button>
+      <button class="nav-pill" id="nav-dubbed" onclick="selectCategory('dubbed')">🎙️ Dubbed Movies <span id="cnt-dubbed"></span></button>
+      <button class="nav-pill" id="nav-hollywood" onclick="selectCategory('hollywood')">🍿 Hollywood Dubbed <span id="cnt-hollywood"></span></button>
+      <button class="nav-pill" id="nav-malayalam" onclick="selectCategory('malayalam')">🌴 Malayalam Dubbed <span id="cnt-malayalam"></span></button>
     </div>
 
     <div class="search-bar-wrap" id="searchBarWrap">
@@ -134,52 +183,29 @@
     </div>
   </div>
 
-  <!-- HERO BANNER: ALWAYS SHOWS THE LATEST UPLOADED MOVIE -->
-  <div class="hero-section">
-    <img id="heroBg" class="hero-bg" decoding="async" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1000&q=75" alt="Latest">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <div class="hero-tag" id="heroBadge">🔥 LATEST UPLOAD</div>
-      <div class="hero-title" id="heroTitle">Welcome to NURA OTT</div>
-      <div class="hero-sub" id="heroSub">4K UHD • Instant App Streaming</div>
-      <button class="watch-now-btn" id="heroWatchBtn" onclick="watchHero()">▶ Watch Now</button>
+  <!-- GPU SCROLLABLE CONTENT AREA -->
+  <div id="mainScroll">
+    <!-- HERO BANNER: ALWAYS LATEST UPLOADED MOVIE -->
+    <div class="hero-section">
+      <img id="heroBg" class="hero-bg" decoding="async" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=75" alt="Latest">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-tag" id="heroBadge">🔥 LATEST UPLOAD</div>
+        <div class="hero-title" id="heroTitle">Welcome to NURA OTT</div>
+        <div class="hero-sub" id="heroSub">4K UHD • Instant App Streaming</div>
+        <button class="watch-now-btn" id="heroWatchBtn" onclick="watchHero()">▶ Watch Now</button>
+      </div>
     </div>
-  </div>
 
-  <!-- BROWSE BY FOLDER -->
-  <div class="section-header">
-    <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title">Select Category / Folder</div></div>
-  </div>
+    <!-- MOVIES IN SELECTED FOLDER -->
+    <div class="section-header" id="movieSection">
+      <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title" id="catTitle">🎬 Tamil Movies</div></div>
+      <div class="see-all" id="movieCount">0 Titles</div>
+    </div>
 
-  <div class="category-row">
-    <div class="cat-card active" id="cat-tamil" tabindex="0" onclick="selectCategory('tamil', true)">
-      <div class="cat-icon">🎬</div><div class="cat-name">Tamil Movies</div><div class="cat-sub" id="count-tamil">0 Titles</div>
+    <div class="movie-grid" id="movieContainer">
+      <div style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 35px;">Loading catalog...</div>
     </div>
-    <div class="cat-card" id="cat-series" tabindex="0" onclick="selectCategory('series', true)">
-      <div class="cat-icon">📺</div><div class="cat-name">Web Series</div><div class="cat-sub" id="count-series">0 Titles</div>
-    </div>
-    <div class="cat-card" id="cat-tamil_series" tabindex="0" onclick="selectCategory('tamil_series', true)">
-      <div class="cat-icon">🔥</div><div class="cat-name">Tamil Web Series</div><div class="cat-sub" id="count-tamil_series">0 Titles</div>
-    </div>
-    <div class="cat-card" id="cat-dubbed" tabindex="0" onclick="selectCategory('dubbed', true)">
-      <div class="cat-icon">🎙️</div><div class="cat-name">Dubbed Movies</div><div class="cat-sub" id="count-dubbed">0 Titles</div>
-    </div>
-    <div class="cat-card" id="cat-hollywood" tabindex="0" onclick="selectCategory('hollywood', true)">
-      <div class="cat-icon">🍿</div><div class="cat-name">Hollywood Dubbed</div><div class="cat-sub" id="count-hollywood">0 Titles</div>
-    </div>
-    <div class="cat-card" id="cat-malayalam" tabindex="0" onclick="selectCategory('malayalam', true)">
-      <div class="cat-icon">🌴</div><div class="cat-name">Malayalam Dubbed</div><div class="cat-sub" id="count-malayalam">0 Titles</div>
-    </div>
-  </div>
-
-  <!-- MOVIES IN SELECTED FOLDER -->
-  <div class="section-header" id="movieSection">
-    <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title" id="catTitle">🎬 Tamil Movies</div></div>
-    <div class="see-all" id="movieCount">0 Titles</div>
-  </div>
-
-  <div class="movie-grid" id="movieContainer">
-    <div style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 35px;">Loading catalog...</div>
   </div>
 
   <div id="toast"></div>
@@ -236,7 +262,7 @@
     let allMoviesData = {};
     let uploadedPosterBase64 = "";
     let heroMovieLink = "";
-    let scrollAnimId = null;
+    let lastDpadTime = 0;
 
     const CATEGORY_LABELS = {
       tamil: '🎬 Tamil Movies',
@@ -247,45 +273,13 @@
       malayalam: '🌴 Malayalam Dubbed'
     };
 
-    // 60FPS BUTTERY SMOOTH SCROLL ENGINE FOR TV
-    function smoothScrollToY(targetY, duration = 200) {
-      if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
-      const startY = window.pageYOffset;
-      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const finalY = Math.max(0, Math.min(targetY, maxY));
-      const diff = finalY - startY;
-      if (Math.abs(diff) < 2) return;
-
-      const startTime = performance.now();
-      function step(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3); // cubic ease-out
-        window.scrollTo(0, startY + diff * ease);
-        if (progress < 1) scrollAnimId = requestAnimationFrame(step);
-      }
-      scrollAnimId = requestAnimationFrame(step);
-    }
-
-    function focusSmoothly(el) {
-      if (!el) return;
-      el.focus({ preventScroll: true });
-      const headerH = document.getElementById('topHeader').offsetHeight || 95;
-      const rect = el.getBoundingClientRect();
-      const targetCenter = window.pageYOffset + rect.top - (window.innerHeight - rect.height) / 2;
-      const minSafe = window.pageYOffset + rect.top - headerH - 16;
-      if (rect.top < headerH + 10 || rect.bottom > window.innerHeight - 16) {
-        smoothScrollToY(Math.min(targetCenter, minSafe), 180);
-      }
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         const s = document.getElementById('splash-screen');
         if (s) s.style.display = 'none';
         const firstCard = document.querySelector('.movie-card');
         if (firstCard) firstCard.focus({ preventScroll: true });
-      }, 900);
+      }, 800);
       loadMovies();
       setupDpadEngine();
     });
@@ -304,32 +298,24 @@
         if (counts[cat] !== undefined) counts[cat]++;
       });
       Object.keys(counts).forEach(k => {
-        const el = document.getElementById('count-' + k);
-        if (el) el.innerText = `${counts[k]} Titles`;
+        const el = document.getElementById('cnt-' + k);
+        if (el) el.innerText = `(${counts[k]})`;
       });
     }
 
-    function selectCategory(cat, shouldScroll = false) {
+    function selectCategory(cat) {
       currentCategory = cat;
       document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
       const nav = document.getElementById('nav-' + cat);
-      if (nav) nav.classList.add('active');
-
-      document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
-      const card = document.getElementById('cat-' + cat);
-      if (card) card.classList.add('active');
-
-      document.getElementById('catTitle').innerText = CATEGORY_LABELS[cat] || '🎬 Tamil Movies';
-      renderMovies();
-
-      if (shouldScroll) {
-        const headerH = document.getElementById('topHeader').offsetHeight || 95;
-        const secTop = document.getElementById('movieSection').offsetTop - headerH - 6;
-        smoothScrollToY(secTop, 220);
+      if (nav) {
+        nav.classList.add('active');
+        nav.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
+      document.getElementById('catTitle').innerText = CATEGORY_LABELS[cat] || '🎬 Tamil Movies';
+      document.getElementById('mainScroll').scrollTo({ top: 0, behavior: 'smooth' });
+      renderMovies();
     }
 
-    // HERO BANNER ALWAYS SHOWS THE LATEST UPLOADED MOVIE ACROSS ALL CATEGORIES
     function updateHeroBannerLatestOverall() {
       const allSorted = Object.values(allMoviesData || {}).sort((a, b) => (Number(b.date) || 0) - (Number(a.date) || 0));
       if (allSorted.length === 0) return;
@@ -348,16 +334,29 @@
       else showToast("Add a movie first!");
     }
 
-    // FULL TV REMOTE D-PAD ENGINE (ZERO CHOPPINESS)
+    // NATIVE COMPOSITOR SMOOTH FOCUS (ZERO LAYOUT THRASHING)
+    function focusCardSmooth(el) {
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+    }
+
     function setupDpadEngine() {
       window.addEventListener('keydown', (e) => {
         if (document.querySelector('.modal.active')) return;
         const key = e.keyCode;
         if (![37, 38, 39, 40].includes(key)) return;
 
+        // Throttle key-repeat so holding TV remote up/down glides cleanly without lag
+        const now = performance.now();
+        if (e.repeat && now - lastDpadTime < 95) {
+          e.preventDefault();
+          return;
+        }
+        lastDpadTime = now;
+
         const active = document.activeElement;
         const navPills = Array.from(document.querySelectorAll('.nav-pill'));
-        const catCards = Array.from(document.querySelectorAll('.cat-card'));
         const movieCards = Array.from(document.querySelectorAll('.movie-card'));
         const watchBtn = document.getElementById('heroWatchBtn');
 
@@ -367,49 +366,43 @@
           const idx = movieCards.indexOf(active);
           const w = window.innerWidth;
           const cols = w >= 1250 ? 5 : w >= 950 ? 4 : w >= 650 ? 3 : 2;
-          if (key === 37 && idx > 0) focusSmoothly(movieCards[idx - 1]);
-          else if (key === 39 && idx < movieCards.length - 1) focusSmoothly(movieCards[idx + 1]);
+          if (key === 37 && idx > 0) focusCardSmooth(movieCards[idx - 1]);
+          else if (key === 39 && idx < movieCards.length - 1) focusCardSmooth(movieCards[idx + 1]);
           else if (key === 38) {
-            if (idx - cols >= 0) focusSmoothly(movieCards[idx - cols]);
-            else focusSmoothly(document.querySelector('.cat-card.active') || catCards[0]);
+            if (idx - cols >= 0) focusCardSmooth(movieCards[idx - cols]);
+            else focusCardSmooth(watchBtn);
           } else if (key === 40 && idx + cols < movieCards.length) {
-            focusSmoothly(movieCards[idx + cols]);
+            focusCardSmooth(movieCards[idx + cols]);
           }
         }
-        // 2. Inside Category Cards
-        else if (active && active.classList.contains('cat-card')) {
-          e.preventDefault();
-          const idx = catCards.indexOf(active);
-          const w = window.innerWidth;
-          const cols = w >= 1000 ? 6 : w >= 650 ? 3 : 2;
-          if (key === 37 && idx > 0) focusSmoothly(catCards[idx - 1]);
-          else if (key === 39 && idx < catCards.length - 1) focusSmoothly(catCards[idx + 1]);
-          else if (key === 38) {
-            if (idx - cols >= 0) focusSmoothly(catCards[idx - cols]);
-            else focusSmoothly(watchBtn);
-          } else if (key === 40) {
-            if (idx + cols < catCards.length) focusSmoothly(catCards[idx + cols]);
-            else if (movieCards.length > 0) focusSmoothly(movieCards[0]);
-          }
-        }
-        // 3. On Hero Watch Now Button
+        // 2. On Hero Watch Now Button
         else if (active === watchBtn) {
           e.preventDefault();
-          if (key === 38) focusSmoothly(document.querySelector('.nav-pill.active') || navPills[0]);
-          else if (key === 40) focusSmoothly(document.querySelector('.cat-card.active') || catCards[0]);
+          if (key === 38) {
+            const actPill = document.querySelector('.nav-pill.active') || navPills[0];
+            if (actPill) actPill.focus({ preventScroll: true });
+          } else if (key === 40 && movieCards.length > 0) {
+            focusCardSmooth(movieCards[0]);
+          }
         }
-        // 4. Inside Top Category Pills
+        // 3. Inside Top Category Boxes
         else if (active && active.classList.contains('nav-pill')) {
           e.preventDefault();
           const idx = navPills.indexOf(active);
-          if (key === 37 && idx > 0) focusSmoothly(navPills[idx - 1]);
-          else if (key === 39 && idx < navPills.length - 1) focusSmoothly(navPills[idx + 1]);
-          else if (key === 40) focusSmoothly(watchBtn);
+          if (key === 37 && idx > 0) {
+            navPills[idx - 1].focus();
+            navPills[idx - 1].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else if (key === 39 && idx < navPills.length - 1) {
+            navPills[idx + 1].focus();
+            navPills[idx + 1].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else if (key === 40) {
+            focusCardSmooth(watchBtn);
+          }
         }
-        // 5. Fallback if focus was lost
+        // 4. Fallback
         else if (key === 40 || key === 38) {
           e.preventDefault();
-          focusSmoothly(movieCards[0] || catCards[0]);
+          focusCardSmooth(movieCards[0] || watchBtn);
         }
       });
     }
@@ -440,7 +433,6 @@
     }
     function closeModal() { document.getElementById('addModal').classList.remove('active'); }
 
-    // AUTO-COMPRESS UPLOADED IMAGES TO PREVENT TV LAG
     function handleImageUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -453,8 +445,7 @@
           const scale = Math.min(1, maxW / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           uploadedPosterBase64 = canvas.toDataURL('image/jpeg', 0.72);
           const p = document.getElementById('previewImg');
           p.src = uploadedPosterBase64;
@@ -519,7 +510,7 @@
       closeModal();
 
       await loadMovies();
-      selectCategory(category, true);
+      selectCategory(category);
       showToast("🎉 Saved & Updated Latest Banner!");
     }
 
@@ -587,13 +578,6 @@
         frag.appendChild(card);
       });
       container.appendChild(frag);
-
-      // Allow Enter key on Category Cards for TV remote
-      document.querySelectorAll('.cat-card').forEach(c => {
-        c.onkeydown = (e) => {
-          if (e.keyCode === 13 || e.key === 'Enter') c.click();
-        };
-      });
     }
   </script>
 </body>
