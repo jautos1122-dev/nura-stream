@@ -7,7 +7,6 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; outline: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 
-    /* APP SHELL: FIXED HEADER + GPU ACCELERATED SCROLL AREA (LIKE NETFLIX/PRIME) */
     html, body {
       width: 100%;
       height: 100%;
@@ -18,19 +17,11 @@
       flex-direction: column;
     }
 
-    /* SPLASH */
     #splash-screen { position: fixed; inset: 0; background: #060913; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; }
     .splash-logo { font-size: 64px; font-weight: 900; letter-spacing: 6px; color: #e50914; }
     .splash-sub { font-size: 12px; letter-spacing: 4px; color: #00d2ff; margin-top: 8px; text-transform: uppercase; font-weight: 800; }
 
-    /* FIXED TOP BAR (NEVER REPAINTS ON SCROLL) */
-    .header-fixed {
-      flex-shrink: 0;
-      background: #080c18;
-      border-bottom: 1px solid #18233c;
-      z-index: 100;
-    }
-
+    .header-fixed { flex-shrink: 0; background: #080c18; border-bottom: 1px solid #18233c; z-index: 100; }
     .navbar-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 18px; }
     .brand-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .play-icon-logo { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 16px solid #e50914; }
@@ -43,32 +34,18 @@
     .add-btn { background: #00d2ff; color: #060913; border: 2px solid transparent; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
     .icon-btn:focus, .add-btn:focus { border-color: #fff; background: #fff; color: #060913; }
 
-    /* TOP CATEGORY BOXES ONLY */
     .nav-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 18px 10px; }
     .nav-links::-webkit-scrollbar { display: none; }
-    .nav-pill {
-      background: #101729;
-      color: #cbd5e1;
-      border: 2px solid #1e293b;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .nav-pill { background: #101729; color: #cbd5e1; border: 2px solid #1e293b; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .nav-pill span { color: #00d2ff; margin-left: 4px; font-size: 11px; }
     .nav-pill.active { background: #e50914; color: #fff; border-color: #e50914; }
     .nav-pill.active span { color: #fde047; }
     .nav-pill:focus { border-color: #fff !important; color: #fff; }
 
-    /* SEARCH BAR */
     .search-bar-wrap { display: none; padding: 8px 18px 10px; background: #0c1222; border-top: 1px solid #1e293b; }
     .search-bar-wrap.active { display: block; }
     .search-input { width: 100%; padding: 9px 12px; background: #060913; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; }
 
-    /* NATIVE COMPOSITOR SCROLL CONTAINER */
     #mainScroll {
       flex: 1;
       overflow-y: auto;
@@ -80,18 +57,7 @@
       will-change: scroll-position;
     }
 
-    /* HERO BANNER (LATEST UPLOADED MOVIE) */
-    .hero-section {
-      position: relative;
-      width: 100%;
-      height: 210px;
-      background: #0b1122;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      padding: 18px 20px;
-      contain: layout style paint;
-    }
+    .hero-section { position: relative; width: 100%; height: 210px; background: #0b1122; overflow: hidden; display: flex; align-items: center; padding: 18px 20px; contain: layout style paint; }
     @media (min-width: 768px) { .hero-section { height: 280px; padding: 32px 36px; } }
     .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; z-index: 1; }
     .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, #060913 10%, rgba(6,9,19,0.65) 60%, rgba(6,9,19,0.25) 100%); z-index: 2; }
@@ -103,14 +69,12 @@
     .watch-now-btn { background: #fff; color: #060913; border: 3px solid transparent; padding: 8px 20px; border-radius: 25px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .watch-now-btn:focus { border-color: #00d2ff; background: #00d2ff; }
 
-    /* SECTION HEADER */
     .section-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 10px; }
     .section-title-wrap { display: flex; align-items: center; gap: 8px; }
     .red-bar { width: 4px; height: 18px; background: #e50914; border-radius: 4px; }
     .section-title { font-size: 16px; font-weight: 800; }
     .see-all { font-size: 12px; color: #94a3b8; font-weight: 700; }
 
-    /* MOVIE GRID WITH CONTENT-VISIBILITY (NETFLIX-GRADE TV PERFORMANCE) */
     .movie-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 2px 18px 24px; }
     @media (min-width: 650px) { .movie-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
     @media (min-width: 950px) { .movie-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
@@ -135,15 +99,14 @@
     .movie-info { padding: 8px; text-align: center; }
     .movie-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* MODALS */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100000; align-items: center; justify-content: center; padding: 16px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100000; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
     .modal.active { display: flex; }
     .modal-box { background: #111726; width: 100%; max-width: 400px; padding: 20px; border-radius: 12px; border: 1px solid #263452; }
     .modal-box h3 { margin-bottom: 12px; color: #00d2ff; font-size: 16px; }
     .field-label { display: block; font-size: 12px; color: #facc15; font-weight: 800; margin-bottom: 5px; }
-    .modal-box input, .modal-box select { width: 100%; padding: 11px; margin-bottom: 10px; background: #070b14; border: 1px solid #263452; color: #fff; border-radius: 6px; font-size: 13px; }
+    .modal-box input, .modal-box select { width: 100%; padding: 11px; margin-bottom: 10px; background: #070b14; border: 1px solid #263452; color: #fff; border-radius: 6px; font-size: 13px; user-select: text; }
     .file-box { background: #070b14; border: 1px dashed #263452; padding: 10px; border-radius: 6px; margin-bottom: 10px; text-align: center; }
-    .file-box label { font-size: 12px; color: #00d2ff; cursor: pointer; }
+    .file-box label { font-size: 12px; color: #00d2ff; cursor: pointer; display: block; font-weight: 700; }
     .preview-img { width: 65px; height: 90px; object-fit: cover; border-radius: 4px; margin: 6px auto 0; display: none; }
     .save-btn { width: 100%; background: #e50914; color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .cancel-btn { width: 100%; background: transparent; color: #94a3b8; border: 1px solid #263452; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
@@ -156,7 +119,6 @@
     <div class="splash-sub">OTT Streaming</div>
   </div>
 
-  <!-- FIXED TOP HEADER (ONLY TOP CATEGORY BOXES) -->
   <div class="header-fixed">
     <div class="navbar-top">
       <div class="brand-wrap" onclick="selectCategory('tamil')">
@@ -183,9 +145,7 @@
     </div>
   </div>
 
-  <!-- GPU SCROLLABLE CONTENT AREA -->
   <div id="mainScroll">
-    <!-- HERO BANNER: ALWAYS LATEST UPLOADED MOVIE -->
     <div class="hero-section">
       <img id="heroBg" class="hero-bg" decoding="async" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=75" alt="Latest">
       <div class="hero-overlay"></div>
@@ -197,7 +157,6 @@
       </div>
     </div>
 
-    <!-- MOVIES IN SELECTED FOLDER -->
     <div class="section-header" id="movieSection">
       <div class="section-title-wrap"><div class="red-bar"></div><div class="section-title" id="catTitle">🎬 Tamil Movies</div></div>
       <div class="see-all" id="movieCount">0 Titles</div>
@@ -244,13 +203,22 @@
           <option value="720p HD">720p HD</option>
         </select>
       </div>
+
       <div class="file-box">
         <label for="mFile">📁 Choose Poster from Gallery</label>
         <input type="file" id="mFile" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
         <center><img id="previewImg" class="preview-img"></center>
       </div>
       <input type="text" id="mPoster" placeholder="Or Poster Image URL (Optional)">
-      <input type="text" id="mLink" placeholder="Paste Torrent / Magnet Link (magnet:?...)" required>
+
+      <!-- TORRENT FILE PICKER -> AUTO MAGNET CONVERTER -->
+      <div class="file-box" style="border-color: #00d2ff;">
+        <label for="mTorrentFile">📄 Choose .torrent File (Auto Magnet Link)</label>
+        <input type="file" id="mTorrentFile" accept=".torrent,application/x-bittorrent" style="display: none;" onchange="handleTorrentFile(event)">
+        <div id="torrentStatus" style="font-size: 11px; color: #4ade80; margin-top: 5px; display: none; font-weight: 700;"></div>
+      </div>
+
+      <input type="text" id="mLink" placeholder="Or Paste Magnet / Stream Link (magnet:?...)" required>
       <button class="save-btn" id="saveTitleBtn" onclick="saveMovie()">Save & Open in List</button>
       <button class="cancel-btn" onclick="closeModal()">Cancel</button>
     </div>
@@ -334,7 +302,6 @@
       else showToast("Add a movie first!");
     }
 
-    // NATIVE COMPOSITOR SMOOTH FOCUS (ZERO LAYOUT THRASHING)
     function focusCardSmooth(el) {
       if (!el) return;
       el.focus({ preventScroll: true });
@@ -347,7 +314,6 @@
         const key = e.keyCode;
         if (![37, 38, 39, 40].includes(key)) return;
 
-        // Throttle key-repeat so holding TV remote up/down glides cleanly without lag
         const now = performance.now();
         if (e.repeat && now - lastDpadTime < 95) {
           e.preventDefault();
@@ -360,7 +326,6 @@
         const movieCards = Array.from(document.querySelectorAll('.movie-card'));
         const watchBtn = document.getElementById('heroWatchBtn');
 
-        // 1. Inside Movie Grid
         if (active && active.classList.contains('movie-card')) {
           e.preventDefault();
           const idx = movieCards.indexOf(active);
@@ -374,9 +339,7 @@
           } else if (key === 40 && idx + cols < movieCards.length) {
             focusCardSmooth(movieCards[idx + cols]);
           }
-        }
-        // 2. On Hero Watch Now Button
-        else if (active === watchBtn) {
+        } else if (active === watchBtn) {
           e.preventDefault();
           if (key === 38) {
             const actPill = document.querySelector('.nav-pill.active') || navPills[0];
@@ -384,9 +347,7 @@
           } else if (key === 40 && movieCards.length > 0) {
             focusCardSmooth(movieCards[0]);
           }
-        }
-        // 3. Inside Top Category Boxes
-        else if (active && active.classList.contains('nav-pill')) {
+        } else if (active && active.classList.contains('nav-pill')) {
           e.preventDefault();
           const idx = navPills.indexOf(active);
           if (key === 37 && idx > 0) {
@@ -398,9 +359,7 @@
           } else if (key === 40) {
             focusCardSmooth(watchBtn);
           }
-        }
-        // 4. Fallback
-        else if (key === 40 || key === 38) {
+        } else if (key === 40 || key === 38) {
           e.preventDefault();
           focusCardSmooth(movieCards[0] || watchBtn);
         }
@@ -429,6 +388,8 @@
 
     function openModal() {
       document.getElementById('mCategory').value = currentCategory;
+      document.getElementById('torrentStatus').style.display = 'none';
+      document.getElementById('mTorrentFile').value = '';
       document.getElementById('addModal').classList.add('active');
     }
     function closeModal() { document.getElementById('addModal').classList.remove('active'); }
@@ -454,6 +415,106 @@
         img.src = evt.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    // PARSE LOCAL .TORRENT FILE (BENCODE INFO-HASH -> MAGNET URI)
+    async function handleTorrentFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('torrentStatus');
+
+      try {
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        const decoder = new TextDecoder('utf-8');
+
+        let infoStart = -1;
+        let infoEnd = -1;
+        let torrentName = '';
+
+        function parseValue(pos, depth, inInfo) {
+          const b = bytes[pos];
+          // Integer: i<num>e
+          if (b === 0x69) {
+            let end = pos + 1;
+            while (end < bytes.length && bytes[end] !== 0x65) end++;
+            return end + 1;
+          }
+          // List: l...e
+          if (b === 0x6C) {
+            let p = pos + 1;
+            while (p < bytes.length && bytes[p] !== 0x65) {
+              p = parseValue(p, depth + 1, false);
+            }
+            return p + 1;
+          }
+          // Dict: d...e
+          if (b === 0x64) {
+            let p = pos + 1;
+            while (p < bytes.length && bytes[p] !== 0x65) {
+              // Key (byte string)
+              let colon = p;
+              while (colon < bytes.length && bytes[colon] !== 0x3A) colon++;
+              const kLen = parseInt(decoder.decode(bytes.slice(p, colon)), 10);
+              const kStart = colon + 1;
+              const keyStr = decoder.decode(bytes.slice(kStart, kStart + kLen));
+              p = kStart + kLen;
+
+              const valStart = p;
+              const isInfoDict = (depth === 0 && keyStr === 'info');
+              const valEnd = parseValue(p, depth + 1, inInfo || isInfoDict);
+
+              if (isInfoDict) {
+                infoStart = valStart;
+                infoEnd = valEnd;
+              }
+              if (inInfo && (keyStr === 'name.utf-8' || (keyStr === 'name' && !torrentName))) {
+                if (bytes[valStart] >= 0x30 && bytes[valStart] <= 0x39) {
+                  let vc = valStart;
+                  while (vc < bytes.length && bytes[vc] !== 0x3A) vc++;
+                  const vLen = parseInt(decoder.decode(bytes.slice(valStart, vc)), 10);
+                  torrentName = decoder.decode(bytes.slice(vc + 1, vc + 1 + vLen));
+                }
+              }
+              p = valEnd;
+            }
+            return p + 1;
+          }
+          // Byte String: <len>:<bytes>
+          let colon = pos;
+          while (colon < bytes.length && bytes[colon] !== 0x3A) colon++;
+          const len = parseInt(decoder.decode(bytes.slice(pos, colon)), 10);
+          return colon + 1 + len;
+        }
+
+        parseValue(0, 0, false);
+
+        if (infoStart === -1 || infoEnd <= infoStart) {
+          throw new Error("Invalid torrent file");
+        }
+
+        const hashBuffer = await crypto.subtle.digest('SHA-1', bytes.slice(infoStart, infoEnd));
+        const hashHex = Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+
+        const displayName = torrentName || file.name.replace(/\.torrent$/i, '');
+        const magnetUri = `magnet:?xt=urn:btih:${hashHex}&dn=${encodeURIComponent(displayName)}`;
+
+        document.getElementById('mLink').value = magnetUri;
+        if (!document.getElementById('mName').value.trim()) {
+          document.getElementById('mName').value = displayName;
+        }
+
+        statusEl.innerText = `✅ Magnet Ready: ${file.name}`;
+        statusEl.style.color = '#4ade80';
+        statusEl.style.display = 'block';
+        showToast("✅ .torrent converted to Magnet!");
+      } catch (err) {
+        statusEl.innerText = "❌ Could not read .torrent file!";
+        statusEl.style.color = '#f87171';
+        statusEl.style.display = 'block';
+      }
     }
 
     async function fetchAutoPoster(title) {
@@ -486,7 +547,7 @@
       let poster = uploadedPosterBase64 || document.getElementById('mPoster').value.trim();
       const link = document.getElementById('mLink').value.trim();
 
-      if (!name || !link) { alert("Please enter Name and Torrent/Magnet Link!"); return; }
+      if (!name || !link) { alert("Please enter Name and Magnet Link (or pick a .torrent file)!"); return; }
       const btn = document.getElementById('saveTitleBtn');
       btn.innerText = "Saving...";
       btn.disabled = true;
@@ -505,6 +566,8 @@
       document.getElementById('mName').value = '';
       document.getElementById('mPoster').value = '';
       document.getElementById('mLink').value = '';
+      document.getElementById('mTorrentFile').value = '';
+      document.getElementById('torrentStatus').style.display = 'none';
       document.getElementById('previewImg').style.display = 'none';
       uploadedPosterBase64 = "";
       closeModal();
