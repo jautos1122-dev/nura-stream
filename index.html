@@ -22,10 +22,10 @@
     .logo-text .blue { color: #00a8ff; display: block; font-size: 12px; }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .live-btn { background: #dc2626; color: #fff; border: 2px solid transparent; padding: 6px 12px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
-    .icon-btn { background: #131a2e; color: #fff; border: 2px solid transparent; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-    .add-btn { background: #00d2ff; color: #060913; border: 2px solid transparent; padding: 6px 12px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
-    .live-btn:focus, .icon-btn:focus, .add-btn:focus { border-color: #fff; background: #fff; color: #060913; }
+    .live-btn { background: #dc2626; color: #fff; border: 3px solid transparent; padding: 6px 13px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .icon-btn { background: #131a2e; color: #fff; border: 3px solid transparent; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .add-btn { background: #00d2ff; color: #060913; border: 3px solid transparent; padding: 6px 13px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .live-btn:focus, .icon-btn:focus, .add-btn:focus { border-color: #ffffff !important; background: #ffffff; color: #060913; }
 
     .nav-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 16px 10px; }
     .nav-links::-webkit-scrollbar { display: none; }
@@ -88,7 +88,6 @@
     .tab-switch button { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #263452; background: #070b14; color: #94a3b8; font-weight: 800; font-size: 12px; cursor: pointer; }
     .tab-switch button.active { background: #e50914; color: #fff; border-color: #e50914; }
 
-    /* FULL-SCREEN NETFLIX-STYLE THEATER PLAYER */
     #playerModal { padding: 0; background: #000; }
     .player-stage { position: relative; width: 100vw; height: 100vh; background: #000; display: flex; align-items: center; justify-content: center; }
     #webPlayer { width: 100%; height: 100%; object-fit: contain; background: #000; }
@@ -123,9 +122,9 @@
         <div class="logo-text"><span class="red">NURA</span><span class="blue">OTT</span></div>
       </div>
       <div class="nav-actions">
-        <button class="live-btn" onclick="playLiveChannel()" title="Live Stream">🔴 Live</button>
-        <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
-        <button class="add-btn" onclick="openPasswordModal()">➕ Add</button>
+        <button class="live-btn" id="btnLive" onclick="playLiveChannel()" title="Live Stream">🔴 Live</button>
+        <button class="icon-btn" id="btnSearch" onclick="toggleSearch()" title="Search">🔍</button>
+        <button class="add-btn" id="btnAdd" onclick="openPasswordModal()">➕ Add</button>
       </div>
     </div>
 
@@ -281,7 +280,6 @@
       malayalam: '🌴 Malayalam Dubbed'
     };
 
-    // 10-SECOND CINEMATIC INTRO MUSIC (ZERO FILE SIZE - WEB AUDIO SYNTH)
     function playCinematicIntroMusic() {
       if (introPlayed) return;
       try {
@@ -312,7 +310,6 @@
       master.gain.exponentialRampToValueAtTime(0.001, now + 10.0);
       master.connect(ctx.destination);
 
-      // Deep "Ta-Dum" style intro impact
       [0, 0.35].forEach((offset, idx) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
@@ -325,7 +322,6 @@
         osc.start(now + offset); osc.stop(now + offset + 1.25);
       });
 
-      // Sweeping Cinematic Pad Chords (10 seconds)
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(320, now);
@@ -334,8 +330,8 @@
       filter.connect(master);
 
       const chords = [
-        { time: 0.4, dur: 4.6, freqs: [146.83, 220.00, 261.63, 349.23] }, // Dm7
-        { time: 5.0, dur: 5.0, freqs: [130.81, 196.00, 246.94, 293.66] }  // Cmaj9
+        { time: 0.4, dur: 4.6, freqs: [146.83, 220.00, 261.63, 349.23] },
+        { time: 5.0, dur: 5.0, freqs: [130.81, 196.00, 246.94, 293.66] }
       ];
       chords.forEach(c => {
         c.freqs.forEach(f => {
@@ -422,7 +418,7 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
     }
 
-    // FULL TV REMOTE D-PAD ENGINE (HOME + FULL-SCREEN PLAYER)
+    // FULL TV REMOTE D-PAD ENGINE (INCLUDES TOP LIVE / SEARCH / ADD BUTTONS)
     function setupDpadEngine() {
       window.addEventListener('keydown', (e) => {
         const pModal = document.getElementById('playerModal');
@@ -435,7 +431,7 @@
           const key = e.keyCode;
 
           if (key === 37 || key === 39) {
-            if (active === seek) return; // let range input scrub
+            if (active === seek) return;
             e.preventDefault();
             let idx = btns.indexOf(active);
             if (idx === -1) idx = 1;
@@ -460,11 +456,69 @@
         lastDpadTime = now;
 
         const active = document.activeElement;
+        const topActions = [
+          document.getElementById('btnLive'),
+          document.getElementById('btnSearch'),
+          document.getElementById('btnAdd')
+        ].filter(Boolean);
         const navPills = Array.from(document.querySelectorAll('.nav-pill'));
         const movieCards = Array.from(document.querySelectorAll('.movie-card'));
         const watchBtn = document.getElementById('heroWatchBtn');
+        const searchInput = document.getElementById('searchInput');
 
-        if (active && active.classList.contains('movie-card')) {
+        // 1. Inside Top Action Bar (🔴 Live, 🔍 Search, ➕ Add)
+        if (topActions.includes(active)) {
+          e.preventDefault();
+          const idx = topActions.indexOf(active);
+          if (key === 37 && idx > 0) topActions[idx - 1].focus({ preventScroll: true });
+          else if (key === 39 && idx < topActions.length - 1) topActions[idx + 1].focus({ preventScroll: true });
+          else if (key === 40) {
+            const actPill = document.querySelector('.nav-pill.active') || navPills[0];
+            if (actPill) actPill.focus({ preventScroll: true });
+          }
+        }
+        // 2. Inside Category Tabs (Tamil Movies, Web Series, etc.)
+        else if (active && active.classList.contains('nav-pill')) {
+          e.preventDefault();
+          const idx = navPills.indexOf(active);
+          if (key === 37 && idx > 0) {
+            navPills[idx - 1].focus();
+            navPills[idx - 1].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else if (key === 39 && idx < navPills.length - 1) {
+            navPills[idx + 1].focus();
+            navPills[idx + 1].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else if (key === 38) {
+            document.getElementById('btnLive').focus({ preventScroll: true });
+          } else if (key === 40) {
+            if (document.getElementById('searchBarWrap').classList.contains('active')) {
+              searchInput.focus({ preventScroll: true });
+            } else {
+              focusCardSmooth(watchBtn);
+            }
+          }
+        }
+        // 3. Inside Search Input
+        else if (active === searchInput) {
+          if (key === 38) {
+            e.preventDefault();
+            (document.querySelector('.nav-pill.active') || navPills[0]).focus({ preventScroll: true });
+          } else if (key === 40) {
+            e.preventDefault();
+            focusCardSmooth(watchBtn);
+          }
+        }
+        // 4. On Hero Watch Now Button
+        else if (active === watchBtn) {
+          e.preventDefault();
+          if (key === 38) {
+            const actPill = document.querySelector('.nav-pill.active') || navPills[0];
+            if (actPill) actPill.focus({ preventScroll: true });
+          } else if (key === 40 && movieCards.length > 0) {
+            focusCardSmooth(movieCards[0]);
+          }
+        }
+        // 5. Inside Movie Cards Grid
+        else if (active && active.classList.contains('movie-card')) {
           e.preventDefault();
           const idx = movieCards.indexOf(active);
           const w = window.innerWidth;
@@ -477,27 +531,9 @@
           } else if (key === 40 && idx + cols < movieCards.length) {
             focusCardSmooth(movieCards[idx + cols]);
           }
-        } else if (active === watchBtn) {
-          e.preventDefault();
-          if (key === 38) {
-            const actPill = document.querySelector('.nav-pill.active') || navPills[0];
-            if (actPill) actPill.focus({ preventScroll: true });
-          } else if (key === 40 && movieCards.length > 0) {
-            focusCardSmooth(movieCards[0]);
-          }
-        } else if (active && active.classList.contains('nav-pill')) {
-          e.preventDefault();
-          const idx = navPills.indexOf(active);
-          if (key === 37 && idx > 0) {
-            navPills[idx - 1].focus();
-            navPills[idx - 1].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          } else if (key === 39 && idx < navPills.length - 1) {
-            navPills[idx + 1].focus();
-            navPills[idx + 1].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          } else if (key === 40) {
-            focusCardSmooth(watchBtn);
-          }
-        } else if (key === 40 || key === 38) {
+        }
+        // 6. Fallback
+        else if (key === 40 || key === 38) {
           e.preventDefault();
           focusCardSmooth(movieCards[0] || watchBtn);
         }
@@ -716,7 +752,6 @@
       }
     }
 
-    // PLAYER LOGIC (FULL-SCREEN THEATER FOR HTTP/MP4/M3U8, EXTERNAL APP FOR MAGNET)
     function playMovie(link, title = "Now Playing") {
       if (!link) return;
       const clean = link.trim();
