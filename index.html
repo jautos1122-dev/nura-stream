@@ -9,12 +9,12 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, Roboto, sans-serif; outline: none; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; height: 100%; background: #060913; color: #fff; overflow: hidden; display: flex; flex-direction: column; }
 
-    #splash-screen { position: fixed; inset: 0; background: #060913; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; }
-    .splash-logo { font-size: 64px; font-weight: 900; letter-spacing: 6px; color: #e50914; }
+    #splash-screen { position: fixed; inset: 0; background: #060913; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; transition: opacity 0.4s ease; }
+    .splash-logo { font-size: 68px; font-weight: 900; letter-spacing: 6px; color: #e50914; }
     .splash-sub { font-size: 12px; letter-spacing: 4px; color: #00d2ff; margin-top: 8px; text-transform: uppercase; font-weight: 800; }
 
     .header-fixed { flex-shrink: 0; background: #080c18; border-bottom: 1px solid #18233c; z-index: 100; }
-    .navbar-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 18px; }
+    .navbar-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; gap: 8px; }
     .brand-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .play-icon-logo { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 16px solid #e50914; }
     .logo-text { line-height: 1; font-weight: 900; font-size: 15px; }
@@ -22,11 +22,12 @@
     .logo-text .blue { color: #00a8ff; display: block; font-size: 12px; }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .live-btn { background: #dc2626; color: #fff; border: 2px solid transparent; padding: 6px 12px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
     .icon-btn { background: #131a2e; color: #fff; border: 2px solid transparent; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-    .add-btn { background: #00d2ff; color: #060913; border: 2px solid transparent; padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
-    .icon-btn:focus, .add-btn:focus { border-color: #fff; background: #fff; color: #060913; }
+    .add-btn { background: #00d2ff; color: #060913; border: 2px solid transparent; padding: 6px 12px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .live-btn:focus, .icon-btn:focus, .add-btn:focus { border-color: #fff; background: #fff; color: #060913; }
 
-    .nav-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 18px 10px; }
+    .nav-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 16px 10px; }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-pill { background: #101729; color: #cbd5e1; border: 2px solid #1e293b; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .nav-pill span { color: #00d2ff; margin-left: 4px; font-size: 11px; }
@@ -34,7 +35,7 @@
     .nav-pill.active span { color: #fde047; }
     .nav-pill:focus { border-color: #fff !important; color: #fff; }
 
-    .search-bar-wrap { display: none; padding: 8px 18px 10px; background: #0c1222; border-top: 1px solid #1e293b; }
+    .search-bar-wrap { display: none; padding: 8px 16px 10px; background: #0c1222; border-top: 1px solid #1e293b; }
     .search-bar-wrap.active { display: block; }
     .search-input { width: 100%; padding: 9px 12px; background: #060913; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; user-select: text; }
 
@@ -74,18 +75,38 @@
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100000; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
     .modal.active { display: flex; }
-    .modal-box { background: #111726; width: 100%; max-width: 400px; padding: 20px; border-radius: 12px; border: 1px solid #263452; }
+    .modal-box { background: #111726; width: 100%; max-width: 410px; padding: 20px; border-radius: 12px; border: 1px solid #263452; }
     .modal-box h3 { margin-bottom: 12px; color: #00d2ff; font-size: 16px; }
     .field-label { display: block; font-size: 12px; color: #facc15; font-weight: 800; margin-bottom: 5px; }
-    .modal-box input, .modal-box select { width: 100%; padding: 11px; margin-bottom: 10px; background: #070b14; border: 1px solid #263452; color: #fff; border-radius: 6px; font-size: 13px; user-select: text; }
-    .file-box { background: #070b14; border: 1px dashed #263452; padding: 10px; border-radius: 6px; margin-bottom: 10px; text-align: center; }
+    .modal-box input, .modal-box select { width: 100%; padding: 10px; margin-bottom: 10px; background: #070b14; border: 1px solid #263452; color: #fff; border-radius: 6px; font-size: 13px; user-select: text; }
+    .file-box { background: #070b14; border: 1px dashed #263452; padding: 9px; border-radius: 6px; margin-bottom: 10px; text-align: center; }
     .file-box label { font-size: 12px; color: #00d2ff; cursor: pointer; display: block; font-weight: 700; }
-    .preview-img { width: 65px; height: 90px; object-fit: cover; border-radius: 4px; margin: 6px auto 0; display: none; }
-    .save-btn { width: 100%; background: #e50914; color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
+    .preview-img { width: 60px; height: 85px; object-fit: cover; border-radius: 4px; margin: 6px auto 0; display: none; }
+    .save-btn { width: 100%; background: #e50914; color: #fff; border: none; padding: 11px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .cancel-btn { width: 100%; background: transparent; color: #94a3b8; border: 1px solid #263452; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .player-actions { display: flex; gap: 10px; margin-top: 10px; }
-    .player-actions button { flex: 1; padding: 10px; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer; border: 2px solid transparent; }
-    .player-actions button:focus { border-color: #fff; }
+    .tab-switch { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab-switch button { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #263452; background: #070b14; color: #94a3b8; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .tab-switch button.active { background: #e50914; color: #fff; border-color: #e50914; }
+
+    /* FULL-SCREEN NETFLIX-STYLE THEATER PLAYER */
+    #playerModal { padding: 0; background: #000; }
+    .player-stage { position: relative; width: 100vw; height: 100vh; background: #000; display: flex; align-items: center; justify-content: center; }
+    #webPlayer { width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+    .player-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, transparent 25%, transparent 65%, rgba(0,0,0,0.88) 100%); padding: 18px 22px; transition: opacity 0.25s ease; z-index: 5; }
+    .player-overlay.hidden { opacity: 0; pointer-events: none; }
+    .player-top-title { font-size: 18px; font-weight: 900; color: #fff; text-shadow: 0 2px 8px #000; }
+    .player-bottom { width: 100%; max-width: 900px; margin: 0 auto; }
+    .seek-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    #seekBar { flex: 1; accent-color: #e50914; height: 6px; cursor: pointer; }
+    #timeDisplay { font-size: 12px; font-weight: 700; color: #cbd5e1; min-width: 95px; text-align: right; }
+
+    .ctrl-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .ctrl-btn { background: rgba(20, 26, 40, 0.9); color: #fff; border: 2px solid #334155; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .ctrl-btn:focus, .ctrl-btn:hover { border-color: #fff; background: #e50914; }
+    .ctrl-btn.exit-btn { background: #b91c1c; border-color: #ef4444; }
+    .ctrl-btn.exit-btn:focus { background: #fff; color: #000; border-color: #fff; }
+
     #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #111726; border: 1px solid #e50914; color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 13px; opacity: 0; pointer-events: none; z-index: 100001; }
   </style>
 </head>
@@ -102,6 +123,7 @@
         <div class="logo-text"><span class="red">NURA</span><span class="blue">OTT</span></div>
       </div>
       <div class="nav-actions">
+        <button class="live-btn" onclick="playLiveChannel()" title="Live Stream">🔴 Live</button>
         <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
         <button class="add-btn" onclick="openPasswordModal()">➕ Add</button>
       </div>
@@ -155,57 +177,84 @@
     </div>
   </div>
 
-  <!-- ADD MOVIE MODAL -->
+  <!-- ADD MOVIE / UPDATE LIVE CHANNEL MODAL -->
   <div class="modal" id="addModal">
     <div class="modal-box">
-      <h3>🎬 Add New Movie / Series</h3>
+      <div class="tab-switch">
+        <button id="tabAddMovie" class="active" onclick="switchModalTab('movie')">🎬 Add Movie</button>
+        <button id="tabSetLive" onclick="switchModalTab('live')">🔴 Live Channel</button>
+      </div>
 
-      <label class="field-label">📁 எந்த ஃபோல்டரில் சேர்க்க வேண்டும்? (Select List):</label>
-      <select id="mCategory">
-        <option value="tamil">🎬 Tamil Movies</option>
-        <option value="series">📺 Web Series</option>
-        <option value="tamil_series">🔥 Tamil Web Series</option>
-        <option value="dubbed">🎙️ Dubbed Movies (Tamil Dubbed)</option>
-        <option value="hollywood">🍿 Hollywood Dubbed</option>
-        <option value="malayalam">🌴 Malayalam Dubbed</option>
-      </select>
-
-      <input type="text" id="mName" placeholder="Movie / Series Name" required>
-      <div style="display: flex; gap: 8px;">
-        <input type="number" id="mYear" placeholder="Year" value="2026" style="flex: 1;">
-        <select id="mQuality" style="flex: 1;">
-          <option value="4K UHD">4K UHD</option>
-          <option value="1080p FHD">1080p FHD</option>
-          <option value="720p HD">720p HD</option>
+      <div id="movieFormWrap">
+        <label class="field-label">📁 எந்த ஃபோல்டரில் சேர்க்க வேண்டும்? (Select List):</label>
+        <select id="mCategory">
+          <option value="tamil">🎬 Tamil Movies</option>
+          <option value="series">📺 Web Series</option>
+          <option value="tamil_series">🔥 Tamil Web Series</option>
+          <option value="dubbed">🎙️ Dubbed Movies (Tamil Dubbed)</option>
+          <option value="hollywood">🍿 Hollywood Dubbed</option>
+          <option value="malayalam">🌴 Malayalam Dubbed</option>
         </select>
+
+        <input type="text" id="mName" placeholder="Movie / Series Name" required>
+        <div style="display: flex; gap: 8px;">
+          <input type="number" id="mYear" placeholder="Year" value="2026" style="flex: 1;">
+          <select id="mQuality" style="flex: 1;">
+            <option value="4K UHD">4K UHD</option>
+            <option value="1080p FHD">1080p FHD</option>
+            <option value="720p HD">720p HD</option>
+          </select>
+        </div>
+
+        <div class="file-box">
+          <label for="mFile">📁 Choose Poster from Gallery</label>
+          <input type="file" id="mFile" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+          <center><img id="previewImg" class="preview-img"></center>
+        </div>
+        <input type="text" id="mPoster" placeholder="Or Poster Image URL (Optional)">
+
+        <div class="file-box" style="border-color: #00d2ff;">
+          <label for="mTorrentFile">📄 Choose .torrent File (Fast Magnet + Trackers)</label>
+          <input type="file" id="mTorrentFile" accept=".torrent,application/x-bittorrent" style="display: none;" onchange="handleTorrentFile(event)">
+          <div id="torrentStatus" style="font-size: 11px; color: #4ade80; margin-top: 5px; display: none; font-weight: 700;"></div>
+        </div>
+
+        <input type="text" id="mLink" placeholder="Paste Magnet / Direct .mp4 or .m3u8 Link" required>
+        <button class="save-btn" id="saveTitleBtn" onclick="saveMovie()">Save & Open in List</button>
       </div>
 
-      <div class="file-box">
-        <label for="mFile">📁 Choose Poster from Gallery</label>
-        <input type="file" id="mFile" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
-        <center><img id="previewImg" class="preview-img"></center>
-      </div>
-      <input type="text" id="mPoster" placeholder="Or Poster Image URL (Optional)">
-
-      <div class="file-box" style="border-color: #00d2ff;">
-        <label for="mTorrentFile">📄 Choose .torrent File (Fast Magnet + Trackers)</label>
-        <input type="file" id="mTorrentFile" accept=".torrent,application/x-bittorrent" style="display: none;" onchange="handleTorrentFile(event)">
-        <div id="torrentStatus" style="font-size: 11px; color: #4ade80; margin-top: 5px; display: none; font-weight: 700;"></div>
+      <div id="liveFormWrap" style="display: none;">
+        <label class="field-label">🔴 Live Channel Title:</label>
+        <input type="text" id="liveNameInput" placeholder="e.g. NURA Live Stream">
+        <label class="field-label">🔗 Direct .mp4 / .m3u8 Stream URL:</label>
+        <input type="text" id="liveUrlInput" placeholder="https://.../video.mp4 or .m3u8">
+        <button class="save-btn" onclick="saveLiveChannel()">Update Live Stream</button>
       </div>
 
-      <input type="text" id="mLink" placeholder="Paste Magnet / Direct .mp4 or .m3u8 Link" required>
-      <button class="save-btn" id="saveTitleBtn" onclick="saveMovie()">Save & Open in List</button>
       <button class="cancel-btn" onclick="closeModal()">Cancel</button>
     </div>
   </div>
 
-  <!-- BUILT-IN PLAYER FOR .MP4 / .M3U8 LINKS -->
+  <!-- FULL-SCREEN TV THEATER VIDEO PLAYER -->
   <div class="modal" id="playerModal">
-    <div class="modal-box" style="max-width: 860px; padding: 12px;">
-      <video id="webPlayer" controls autoplay playsinline style="width: 100%; max-height: 75vh; background: #000; border-radius: 8px;"></video>
-      <div class="player-actions">
-        <button style="background: #00d2ff; color: #060913;" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-        <button id="closePlayerBtn" style="background: #e50914; color: #fff;" onclick="closePlayer()">✖ Close Player</button>
+    <div class="player-stage" id="playerStage" onclick="wakePlayerControls()">
+      <video id="webPlayer" autoplay playsinline></video>
+      <div class="player-overlay" id="playerOverlay">
+        <div class="player-top-title" id="playerTitle">Now Playing</div>
+        <div class="player-bottom">
+          <div class="seek-row">
+            <input type="range" id="seekBar" min="0" max="100" value="0" tabindex="0" oninput="seekVideo(this.value)">
+            <span id="timeDisplay">00:00 / 00:00</span>
+          </div>
+          <div class="ctrl-buttons">
+            <button class="ctrl-btn" onclick="skipTime(-10)">⏪ -10s</button>
+            <button class="ctrl-btn" id="btnPlayPause" onclick="togglePlayPause()">⏸ Pause</button>
+            <button class="ctrl-btn" onclick="skipTime(10)">⏩ +10s</button>
+            <button class="ctrl-btn" id="btnMute" onclick="toggleMute()">🔊 Mute</button>
+            <button class="ctrl-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+            <button class="ctrl-btn exit-btn" onclick="closePlayer()">✖ Exit</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -214,10 +263,14 @@
     const FIREBASE_DB_URL = "https://nurastream-8f073-default-rtdb.firebaseio.com";
     let currentCategory = 'tamil';
     let allMoviesData = {};
+    let liveChannelData = { name: "NURA Live", url: "" };
     let uploadedPosterBase64 = "";
     let heroMovieLink = "";
+    let heroMovieName = "";
     let lastDpadTime = 0;
     let activeHls = null;
+    let controlsTimer = null;
+    let introPlayed = false;
 
     const CATEGORY_LABELS = {
       tamil: '🎬 Tamil Movies',
@@ -228,15 +281,89 @@
       malayalam: '🌴 Malayalam Dubbed'
     };
 
+    // 10-SECOND CINEMATIC INTRO MUSIC (ZERO FILE SIZE - WEB AUDIO SYNTH)
+    function playCinematicIntroMusic() {
+      if (introPlayed) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (ctx.state === 'suspended') {
+          const unlock = () => {
+            ctx.resume().then(() => { if (!introPlayed) runIntroSynth(ctx); });
+            window.removeEventListener('click', unlock);
+            window.removeEventListener('keydown', unlock);
+          };
+          window.addEventListener('click', unlock, { once: true });
+          window.addEventListener('keydown', unlock, { once: true });
+          return;
+        }
+        runIntroSynth(ctx);
+      } catch (e) {}
+    }
+
+    function runIntroSynth(ctx) {
+      introPlayed = true;
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.01, now);
+      master.gain.linearRampToValueAtTime(0.45, now + 0.6);
+      master.gain.setValueAtTime(0.45, now + 7.5);
+      master.gain.exponentialRampToValueAtTime(0.001, now + 10.0);
+      master.connect(ctx.destination);
+
+      // Deep "Ta-Dum" style intro impact
+      [0, 0.35].forEach((offset, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(idx === 0 ? 95 : 115, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(34, now + offset + 1.1);
+        g.gain.setValueAtTime(0.8, now + offset);
+        g.gain.exponentialRampToValueAtTime(0.001, now + offset + 1.2);
+        osc.connect(g); g.connect(master);
+        osc.start(now + offset); osc.stop(now + offset + 1.25);
+      });
+
+      // Sweeping Cinematic Pad Chords (10 seconds)
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(320, now);
+      filter.frequency.linearRampToValueAtTime(1400, now + 4.5);
+      filter.frequency.linearRampToValueAtTime(380, now + 10.0);
+      filter.connect(master);
+
+      const chords = [
+        { time: 0.4, dur: 4.6, freqs: [146.83, 220.00, 261.63, 349.23] }, // Dm7
+        { time: 5.0, dur: 5.0, freqs: [130.81, 196.00, 246.94, 293.66] }  // Cmaj9
+      ];
+      chords.forEach(c => {
+        c.freqs.forEach(f => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + c.time);
+          g.gain.setValueAtTime(0.001, now + c.time);
+          g.gain.linearRampToValueAtTime(0.14, now + c.time + 0.9);
+          g.gain.exponentialRampToValueAtTime(0.001, now + c.time + c.dur);
+          osc.connect(g); g.connect(filter);
+          osc.start(now + c.time); osc.stop(now + c.time + c.dur + 0.05);
+        });
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      playCinematicIntroMusic();
       setTimeout(() => {
         const s = document.getElementById('splash-screen');
-        if (s) s.style.display = 'none';
+        if (s) { s.style.opacity = '0'; setTimeout(() => { s.style.display = 'none'; }, 350); }
         const firstCard = document.querySelector('.movie-card');
         if (firstCard) firstCard.focus({ preventScroll: true });
-      }, 800);
+      }, 2200);
       loadMovies();
+      loadLiveChannel();
       setupDpadEngine();
+      setupPlayerEvents();
     });
 
     function toggleSearch() {
@@ -281,10 +408,11 @@
       document.getElementById('heroSub').innerText = `${latest.quality || '4K UHD'} • ${latest.year || '2026'} • Tap to Watch`;
       if (latest.poster) document.getElementById('heroBg').src = latest.poster;
       heroMovieLink = latest.link;
+      heroMovieName = latest.name;
     }
 
     function watchHero() {
-      if (heroMovieLink) playMovie(heroMovieLink);
+      if (heroMovieLink) playMovie(heroMovieLink, heroMovieName);
       else showToast("Add a movie first!");
     }
 
@@ -294,16 +422,35 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
     }
 
+    // FULL TV REMOTE D-PAD ENGINE (HOME + FULL-SCREEN PLAYER)
     function setupDpadEngine() {
       window.addEventListener('keydown', (e) => {
         const pModal = document.getElementById('playerModal');
         if (pModal.classList.contains('active')) {
-          const vid = document.getElementById('webPlayer');
-          if (e.key === 'Escape') { closePlayer(); return; }
-          if (e.keyCode === 37) { e.preventDefault(); vid.currentTime = Math.max(0, vid.currentTime - 10); }
-          if (e.keyCode === 39) { e.preventDefault(); vid.currentTime += 10; }
+          wakePlayerControls();
+          if (e.key === 'Escape' || e.keyCode === 27) { closePlayer(); return; }
+          const btns = Array.from(document.querySelectorAll('.ctrl-btn'));
+          const seek = document.getElementById('seekBar');
+          const active = document.activeElement;
+          const key = e.keyCode;
+
+          if (key === 37 || key === 39) {
+            if (active === seek) return; // let range input scrub
+            e.preventDefault();
+            let idx = btns.indexOf(active);
+            if (idx === -1) idx = 1;
+            if (key === 37 && idx > 0) btns[idx - 1].focus();
+            else if (key === 39 && idx < btns.length - 1) btns[idx + 1].focus();
+          } else if (key === 38) {
+            e.preventDefault();
+            seek.focus();
+          } else if (key === 40) {
+            e.preventDefault();
+            document.getElementById('btnPlayPause').focus();
+          }
           return;
         }
+
         if (document.querySelector('.modal.active')) return;
         const key = e.keyCode;
         if (![37, 38, 39, 40].includes(key)) return;
@@ -377,10 +524,20 @@
       if (e.key === 'Enter') verifyAdminPassword();
     });
 
+    function switchModalTab(tab) {
+      document.getElementById('tabAddMovie').classList.toggle('active', tab === 'movie');
+      document.getElementById('tabSetLive').classList.toggle('active', tab === 'live');
+      document.getElementById('movieFormWrap').style.display = tab === 'movie' ? 'block' : 'none';
+      document.getElementById('liveFormWrap').style.display = tab === 'live' ? 'block' : 'none';
+    }
+
     function openModal() {
+      switchModalTab('movie');
       document.getElementById('mCategory').value = currentCategory;
       document.getElementById('torrentStatus').style.display = 'none';
       document.getElementById('mTorrentFile').value = '';
+      document.getElementById('liveNameInput').value = liveChannelData.name || 'NURA Live';
+      document.getElementById('liveUrlInput').value = liveChannelData.url || '';
       document.getElementById('addModal').classList.add('active');
     }
     function closeModal() { document.getElementById('addModal').classList.remove('active'); }
@@ -393,8 +550,7 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const maxW = 360;
-          const scale = Math.min(1, maxW / img.width);
+          const scale = Math.min(1, 360 / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -412,97 +568,66 @@
       const file = e.target.files[0];
       if (!file) return;
       const statusEl = document.getElementById('torrentStatus');
-
       try {
-        const buffer = await file.arrayBuffer();
-        const bytes = new Uint8Array(buffer);
+        const bytes = new Uint8Array(await file.arrayBuffer());
         const decoder = new TextDecoder('utf-8');
-
         let infoStart = -1, infoEnd = -1, torrentName = '';
         const trackers = new Set();
 
-        function readBencodeString(pos) {
-          let colon = pos;
-          while (colon < bytes.length && bytes[colon] !== 0x3A) colon++;
-          const len = parseInt(decoder.decode(bytes.slice(pos, colon)), 10);
-          const start = colon + 1;
-          return { str: decoder.decode(bytes.slice(start, start + len)), end: start + len };
+        function readStr(pos) {
+          let c = pos;
+          while (c < bytes.length && bytes[c] !== 0x3A) c++;
+          const len = parseInt(decoder.decode(bytes.slice(pos, c)), 10);
+          return { str: decoder.decode(bytes.slice(c + 1, c + 1 + len)), end: c + 1 + len };
         }
 
-        function parseValue(pos, depth, inInfo, inAnnounceList) {
+        function parseVal(pos, depth, inInfo, inAnnList) {
           const b = bytes[pos];
-          if (b === 0x69) {
-            let end = pos + 1;
-            while (end < bytes.length && bytes[end] !== 0x65) end++;
-            return end + 1;
-          }
-          if (b === 0x6C) {
-            let p = pos + 1;
-            while (p < bytes.length && bytes[p] !== 0x65) p = parseValue(p, depth + 1, false, inAnnounceList);
-            return p + 1;
-          }
+          if (b === 0x69) { let end = pos + 1; while (end < bytes.length && bytes[end] !== 0x65) end++; return end + 1; }
+          if (b === 0x6C) { let p = pos + 1; while (p < bytes.length && bytes[p] !== 0x65) p = parseVal(p, depth + 1, false, inAnnList); return p + 1; }
           if (b === 0x64) {
             let p = pos + 1;
             while (p < bytes.length && bytes[p] !== 0x65) {
-              const k = readBencodeString(p);
-              const keyStr = k.str;
-              p = k.end;
-
-              const valStart = p;
-              const isInfoDict = (depth === 0 && keyStr === 'info');
-              const isAnnounce = (depth === 0 && keyStr === 'announce');
-              const isAnnList = (depth === 0 && keyStr === 'announce-list');
-
-              const valEnd = parseValue(p, depth + 1, inInfo || isInfoDict, inAnnounceList || isAnnList);
-
-              if (isInfoDict) { infoStart = valStart; infoEnd = valEnd; }
-              if (isAnnounce && bytes[valStart] >= 0x30 && bytes[valStart] <= 0x39) {
-                const tr = readBencodeString(valStart).str.trim();
-                if (tr) trackers.add(tr);
+              const k = readStr(p); p = k.end;
+              const vStart = p;
+              const isInfo = (depth === 0 && k.str === 'info');
+              const isAnn = (depth === 0 && k.str === 'announce');
+              const isAnnL = (depth === 0 && k.str === 'announce-list');
+              const vEnd = parseVal(p, depth + 1, inInfo || isInfo, inAnnList || isAnnL);
+              if (isInfo) { infoStart = vStart; infoEnd = vEnd; }
+              if (isAnn && bytes[vStart] >= 0x30 && bytes[vStart] <= 0x39) { const tr = readStr(vStart).str.trim(); if (tr) trackers.add(tr); }
+              if (inInfo && (k.str === 'name.utf-8' || (k.str === 'name' && !torrentName))) {
+                if (bytes[vStart] >= 0x30 && bytes[vStart] <= 0x39) torrentName = readStr(vStart).str;
               }
-              if (inInfo && (keyStr === 'name.utf-8' || (keyStr === 'name' && !torrentName))) {
-                if (bytes[valStart] >= 0x30 && bytes[valStart] <= 0x39) torrentName = readBencodeString(valStart).str;
-              }
-              p = valEnd;
+              p = vEnd;
             }
             return p + 1;
           }
-          const s = readBencodeString(pos);
-          if (inAnnounceList) {
-            const tr = s.str.trim();
-            if (/^(udp|https?|wss?):\/\//i.test(tr)) trackers.add(tr);
-          }
+          const s = readStr(pos);
+          if (inAnnList && /^(udp|https?|wss?):\/\//i.test(s.str.trim())) trackers.add(s.str.trim());
           return s.end;
         }
 
-        parseValue(0, 0, false, false);
-        if (infoStart === -1 || infoEnd <= infoStart) throw new Error("Invalid torrent file");
-
-        const hashBuffer = await crypto.subtle.digest('SHA-1', bytes.slice(infoStart, infoEnd));
-        const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-
+        parseVal(0, 0, false, false);
+        if (infoStart === -1 || infoEnd <= infoStart) throw new Error("Invalid");
+        const hashHex = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', bytes.slice(infoStart, infoEnd)))).map(b => b.toString(16).padStart(2, '0')).join('');
         const displayName = torrentName || file.name.replace(/\.torrent$/i, '');
         let magnetUri = `magnet:?xt=urn:btih:${hashHex}&dn=${encodeURIComponent(displayName)}`;
         trackers.forEach(tr => { magnetUri += `&tr=${encodeURIComponent(tr)}`; });
 
         document.getElementById('mLink').value = magnetUri;
         if (!document.getElementById('mName').value.trim()) document.getElementById('mName').value = displayName;
-
-        statusEl.innerText = `✅ Magnet Ready (${trackers.size} Trackers Added!)`;
-        statusEl.style.color = '#4ade80';
-        statusEl.style.display = 'block';
-        showToast(`✅ Magnet + ${trackers.size} Trackers Ready!`);
+        statusEl.innerText = `✅ Magnet Ready (${trackers.size} Trackers!)`;
+        statusEl.style.color = '#4ade80'; statusEl.style.display = 'block';
       } catch (err) {
         statusEl.innerText = "❌ Could not read .torrent file!";
-        statusEl.style.color = '#f87171';
-        statusEl.style.display = 'block';
+        statusEl.style.color = '#f87171'; statusEl.style.display = 'block';
       }
     }
 
     async function fetchAutoPoster(title) {
       try {
-        const clean = title.replace(/\(.*?\)/g, '').trim();
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(clean)}&media=movie&limit=1`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(title.replace(/\(.*?\)/g, '').trim())}&media=movie&limit=1`);
         const data = await res.json();
         if (data.results && data.results.length > 0) return data.results[0].artworkUrl100.replace('100x100bb', '600x900bb');
       } catch (e) {}
@@ -516,9 +641,37 @@
         updateCategoryCounts();
         updateHeroBannerLatestOverall();
         renderMovies();
-      } catch (err) {
-        renderMovies();
+      } catch (err) { renderMovies(); }
+    }
+
+    async function loadLiveChannel() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/liveStream.json?nocache=` + Date.now());
+        const data = await res.json();
+        if (data && data.url) liveChannelData = data;
+      } catch (e) {}
+    }
+
+    async function saveLiveChannel() {
+      const name = document.getElementById('liveNameInput').value.trim() || '🔴 NURA Live';
+      const url = document.getElementById('liveUrlInput').value.trim();
+      if (!url) { alert("Please paste a valid .mp4 or .m3u8 URL!"); return; }
+      await fetch(`${FIREBASE_DB_URL}/liveStream.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, url, updated: Date.now() })
+      });
+      liveChannelData = { name, url };
+      closeModal();
+      showToast("🔴 Live Channel Updated!");
+    }
+
+    function playLiveChannel() {
+      if (!liveChannelData.url) {
+        showToast("No Live URL set yet. Tap ➕ Add -> Live Channel!");
+        return;
       }
+      playMovie(liveChannelData.url, "🔴 " + (liveChannelData.name || "Live Stream"));
     }
 
     async function saveMovie() {
@@ -529,13 +682,11 @@
       let poster = uploadedPosterBase64 || document.getElementById('mPoster').value.trim();
       const link = document.getElementById('mLink').value.trim();
 
-      if (!name || !link) { alert("Please enter Name and Magnet/Stream Link!"); return; }
+      if (!name || !link) { alert("Please enter Name and Stream/Magnet Link!"); return; }
       const btn = document.getElementById('saveTitleBtn');
-      btn.innerText = "Saving...";
-      btn.disabled = true;
+      btn.innerText = "Saving..."; btn.disabled = true;
 
       if (!poster) poster = await fetchAutoPoster(name);
-
       const id = 'm_' + Date.now();
       await fetch(`${FIREBASE_DB_URL}/movies/${id}.json`, {
         method: 'PUT',
@@ -543,8 +694,7 @@
         body: JSON.stringify({ id, category, name, year, quality, poster, link, date: Date.now() })
       });
 
-      btn.innerText = "Save & Open in List";
-      btn.disabled = false;
+      btn.innerText = "Save & Open in List"; btn.disabled = false;
       document.getElementById('mName').value = '';
       document.getElementById('mPoster').value = '';
       document.getElementById('mLink').value = '';
@@ -553,10 +703,9 @@
       document.getElementById('previewImg').style.display = 'none';
       uploadedPosterBase64 = "";
       closeModal();
-
       await loadMovies();
       selectCategory(category);
-      showToast("🎉 Saved & Updated Latest Banner!");
+      showToast("🎉 Saved!");
     }
 
     async function deleteMovie(id, name) {
@@ -567,12 +716,14 @@
       }
     }
 
-    function playMovie(link) {
+    // PLAYER LOGIC (FULL-SCREEN THEATER FOR HTTP/MP4/M3U8, EXTERNAL APP FOR MAGNET)
+    function playMovie(link, title = "Now Playing") {
       if (!link) return;
       const clean = link.trim();
       if (/^https?:\/\//i.test(clean) && !/\.torrent(\?|$)/i.test(clean)) {
         const pModal = document.getElementById('playerModal');
         const vid = document.getElementById('webPlayer');
+        document.getElementById('playerTitle').innerText = title;
         if (activeHls) { activeHls.destroy(); activeHls = null; }
 
         if (/\.m3u8(\?|$)/i.test(clean) && window.Hls && Hls.isSupported()) {
@@ -585,21 +736,80 @@
           vid.play().catch(() => {});
         }
         pModal.classList.add('active');
-        document.getElementById('closePlayerBtn').focus();
+        wakePlayerControls();
+        document.getElementById('btnPlayPause').focus();
+        try { if (pModal.requestFullscreen) pModal.requestFullscreen().catch(() => {}); } catch (e) {}
       } else {
         window.location.href = clean;
       }
     }
 
-    function toggleFullscreen() {
+    function setupPlayerEvents() {
       const vid = document.getElementById('webPlayer');
-      if (vid.requestFullscreen) vid.requestFullscreen();
-      else if (vid.webkitRequestFullscreen) vid.webkitRequestFullscreen();
+      const seek = document.getElementById('seekBar');
+      const disp = document.getElementById('timeDisplay');
+      const fmt = (sec) => {
+        if (!isFinite(sec)) return '00:00';
+        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = Math.floor(sec % 60);
+        return (h > 0 ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      };
+      vid.addEventListener('timeupdate', () => {
+        if (vid.duration) {
+          seek.value = (vid.currentTime / vid.duration) * 100;
+          disp.innerText = `${fmt(vid.currentTime)} / ${fmt(vid.duration)}`;
+        }
+      });
+      vid.addEventListener('play', () => { document.getElementById('btnPlayPause').innerText = '⏸ Pause'; });
+      vid.addEventListener('pause', () => { document.getElementById('btnPlayPause').innerText = '▶ Play'; });
+    }
+
+    function wakePlayerControls() {
+      const ov = document.getElementById('playerOverlay');
+      ov.classList.remove('hidden');
+      clearTimeout(controlsTimer);
+      controlsTimer = setTimeout(() => {
+        if (!document.getElementById('webPlayer').paused) ov.classList.add('hidden');
+      }, 4000);
+    }
+
+    function togglePlayPause() {
+      const vid = document.getElementById('webPlayer');
+      if (vid.paused) vid.play(); else vid.pause();
+      wakePlayerControls();
+    }
+
+    function skipTime(sec) {
+      const vid = document.getElementById('webPlayer');
+      vid.currentTime = Math.max(0, vid.currentTime + sec);
+      wakePlayerControls();
+    }
+
+    function seekVideo(pct) {
+      const vid = document.getElementById('webPlayer');
+      if (vid.duration) vid.currentTime = (pct / 100) * vid.duration;
+      wakePlayerControls();
+    }
+
+    function toggleMute() {
+      const vid = document.getElementById('webPlayer');
+      vid.muted = !vid.muted;
+      document.getElementById('btnMute').innerText = vid.muted ? '🔇 Unmute' : '🔊 Mute';
+      wakePlayerControls();
+    }
+
+    function toggleFullscreen() {
+      const stage = document.getElementById('playerModal');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+      else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+      wakePlayerControls();
     }
 
     function closePlayer() {
       const pModal = document.getElementById('playerModal');
       const vid = document.getElementById('webPlayer');
+      clearTimeout(controlsTimer);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       if (activeHls) { activeHls.destroy(); activeHls = null; }
       vid.pause();
       vid.removeAttribute('src');
@@ -609,8 +819,7 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.innerText = msg;
-      t.style.opacity = '1';
+      t.innerText = msg; t.style.opacity = '1';
       setTimeout(() => { t.style.opacity = '0'; }, 2200);
     }
 
@@ -626,7 +835,6 @@
       }).sort((a, b) => (Number(b.date) || 0) - (Number(a.date) || 0));
 
       countElem.innerText = `${list.length} Titles`;
-
       if (list.length === 0) {
         container.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:35px;">இந்தப் பிரிவில் இன்னும் படங்கள் இல்லை. மேலே உள்ள "➕ Add" மூலம் சேர்க்கவும்!</div>';
         return;
@@ -654,8 +862,8 @@
         card.addEventListener('touchstart', start, { passive: true });
         card.addEventListener('touchend', stop);
         card.addEventListener('keydown', (e) => { if ((e.keyCode === 13 || e.key === 'Enter') && !timer) start(); });
-        card.addEventListener('keyup', (e) => { if (e.keyCode === 13 || e.key === 'Enter') { stop(); if (!held) playMovie(magnet); } });
-        card.addEventListener('click', () => { if (!held) playMovie(magnet); });
+        card.addEventListener('keyup', (e) => { if (e.keyCode === 13 || e.key === 'Enter') { stop(); if (!held) playMovie(magnet, m.name); } });
+        card.addEventListener('click', () => { if (!held) playMovie(magnet, m.name); });
         frag.appendChild(card);
       });
       container.appendChild(frag);
